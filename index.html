@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Browse, compare and shortlist sessions at CSAA 2026.">
+<title>CSAA 2026 · Conference Planner</title>
+<style>
+:root{color-scheme:light;--ink:#522727;--blue:#522727;--paper:#96b0c2;--line:#b5a18d;--muted:#42596b;--lime:#ceff72}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.55 system-ui,sans-serif;color:var(--ink)}
+header{background:var(--paper);color:var(--ink);padding:2.4rem 1.1rem 1.5rem}
+.wrap,main{max-width:1150px;margin:auto}
+header p{margin:.4rem 0;color:var(--ink)}
+h1,h2,h3{line-height:1.17}
+h1{font:900 clamp(2.1rem,7vw,5rem)/.98 "Arial Black",system-ui,sans-serif;letter-spacing:-.055em;text-transform:uppercase;margin:.65rem 0;padding:.2em .28em .27em;background:#fff;border:1px solid var(--line);border-radius:1.25rem;width:fit-content}
+header a{color:var(--ink);text-underline-offset:.18em}
+header .theme{font:700 clamp(1rem,2.5vw,1.35rem)/1.4 Georgia,serif}
+header .theme strong{background:var(--lime);padding:.05em .24em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+header nav{display:flex;gap:1.1rem;flex-wrap:wrap;margin-top:1rem}
+main{padding:1.5rem 1.1rem 4rem}
+button,input{font:inherit}
+button{cursor:pointer;color:var(--blue);background:white;border:1px solid var(--line);padding:.5rem .78rem;border-radius:.6rem}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true],button.primary{background:var(--blue);border-color:var(--blue);color:white}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #522727;outline-offset:4px}
+.controls{display:grid;gap:.75rem;background:#fff;border:1px solid var(--line);border-radius:1.25rem;padding:clamp(.75rem,3vw,1.3rem)}
+.toolbar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+input{width:100%;border:1px solid #aa9581;border-radius:.65rem;padding:.72rem 1rem;background:white;color:var(--ink)}
+.topics button{font-size:.9rem}
+#status,.slot p{color:#283f50;font-size:.875rem}
+.meta{color:var(--muted);font-size:.875rem}
+.slot{margin-top:1.55rem;border-top:1px solid #648196;padding-top:.9rem}
+.slot h2{margin:0;font:700 1.4rem/1.2 Georgia,serif}
+.slot p{margin:.2rem 0 .75rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.65rem}
+.card{background:white;border:1px solid var(--line);border-radius:1.25rem;display:flex;flex-direction:column;padding:1rem}
+.card[data-saved=true]{border-color:var(--ink);box-shadow:inset 0 4px 0 var(--lime)}
+.card h3{margin:.45rem 0 .85rem;font:700 1.23rem/1.2 Georgia,serif}
+.facts{display:grid;gap:.4rem;font-size:.88rem;color:var(--muted)}
+.hashtags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.75rem 0 1rem}
+.hashtags button{font-size:.82rem;padding:.22rem .45rem;background:#e9f0f4;border-color:#a9bcc9;overflow-wrap:anywhere;max-width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto}
+.actions button{font-size:.9rem}
+.conflict{color:#8a2831;font-weight:650;font-size:.9rem;margin-bottom:.55rem}
+a{color:var(--blue)}
+dialog{width:min(760px,calc(100% - 1.35rem));max-height:90dvh;border:1px solid var(--line);border-radius:1rem;padding:0;color:var(--ink)}
+dialog::backdrop{background:#362327b3}
+.dialog-top{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-end;padding:.55rem .9rem;background:white;border-bottom:1px solid var(--line)}
+#detail{padding:0 clamp(1rem,4vw,2rem) 2rem}
+#detail h2{font:2rem/1.1 Georgia,serif;margin:1rem 0 .6rem}
+#detail h3{margin-bottom:.4rem}
+.program{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.94rem}
+details{margin:.85rem 0;border-top:1px solid var(--line);padding-top:.65rem}
+summary{cursor:pointer;font-weight:650}
+</style>
+<script src="data.js" defer></script>
+<script src="planner.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+<p>8–10 December 2026 · University of Technology Sydney</p>
+<h1>CSAA Conference Planner</h1>
+<p class="theme"><strong>What the * is Going On</strong> · Rethinking Cultural Studies in Times of Crisis</p>
+<nav aria-label="Conference documents"><a href="program.pdf" target="_blank" rel="noopener">Program PDF</a><a href="abstracts.pdf" target="_blank" rel="noopener">Abstract booklet</a><a href="program.pdf#page=3" target="_blank" rel="noopener">UTS campus map</a></nav>
+</div></header>
+<main>
+<div class="controls">
+<nav class="toolbar" id="days" aria-label="Conference day"></nav>
+<label for="search">Search sessions</label><input id="search" type="search" placeholder="Panel, paper, speaker, room, hashtag or abstract">
+<div class="toolbar topics" id="topics" aria-label="Research interests"></div>
+</div>
+<p id="status" role="status"></p>
+<div id="schedule"></div>
+</main>
+<dialog id="dialog" aria-labelledby="detail-title"><div class="dialog-top"><form method="dialog"><button>Close</button></form></div><div id="detail"></div></dialog>
+</body>
+</html>
