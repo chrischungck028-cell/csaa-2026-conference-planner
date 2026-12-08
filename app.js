@@ -103,15 +103,23 @@ const $schedule = byId('schedule');
     return status === 'going' ? 'Going' : status === 'picked' ? 'Picked' : 'Available';
   }
 
-  function whenWhereTable(session) {
-    const status = attendanceStatus(session);
-    const room = session.room || session.location || 'See program';
-    return `<table class="when-where" aria-label="When and where for ${escapeHTML(session.title)}">
-      <tbody>
-        <tr><th scope="row">When</th><td>${escapeHTML(DAY_LABELS[session.day])} · ${escapeHTML(sessionRange(session))}</td></tr>
-        <tr><th scope="row">Where</th><td>${escapeHTML(room)}${session.location && session.location !== room ? `<span class="table-subline">${escapeHTML(session.location)}</span>` : ''}</td></tr>
-        <tr><th scope="row">My plan</th><td><span class="status-badge status-${status}">${attendanceLabel(status)}</span></td></tr>
-      </tbody>
+  function slotMiniTable(rows) {
+    const first = rows[0];
+    const panels = rows.filter(isPanel);
+    if (!panels.length) return '';
+    const body = panels.map(session => {
+      const status = attendanceStatus(session);
+      const picked = state.saved.has(session.id) || state.going.has(session.id);
+      return `<tr data-status="${status}">
+        <td data-label="Room">Room ${escapeHTML(session.number)} · ${escapeHTML(session.room)}</td>
+        <td data-label="Panel">${escapeHTML(session.title)}</td>
+        <td data-label="My plan"><span class="status-badge status-${status}">${attendanceLabel(status)}</span>${picked && status !== 'going' ? ` <button type="button" class="mini-going-button" data-going="${session.id}" aria-label="Mark ${escapeHTML(session.title)} as going">I’m going</button>` : ''}</td>
+      </tr>`;
+    }).join('');
+    return `<table class="slot-mini-table" aria-label="Panel options for ${escapeHTML(DAY_LABELS[first.day])} ${escapeHTML(sessionRange(first))}">
+      <caption class="sr-only">Available panels, rooms and your plan for this timeslot</caption>
+      <thead><tr><th scope="col">Room</th><th scope="col">Panel</th><th scope="col">My plan</th></tr></thead>
+      <tbody>${body}</tbody>
     </table>`;
   }
 
@@ -181,12 +189,10 @@ const $schedule = byId('schedule');
       </div>
       <h3>${escapeHTML(session.title)}</h3>
       <div class="card-meta"><p>${escapeHTML(sessionRange(session))} · ${escapeHTML(DAY_LABELS[session.day])}</p><p>${locationLink(session)}</p>${panelFacts}${people}</div>
-      ${whenWhereTable(session)}
       ${paperPreview(session)}
       ${conflicts.length ? `<p class="conflict">Clashes with ${escapeHTML(conflicts.map(s => s.title).join('; '))}</p>` : ''}
       ${tagButtons ? `<div class="tags" aria-label="Topics">${tagButtons}</div>` : ''}
-      <div class="card-actions">${detailsButton(session)}${goingButton(session)}${saveButton(session)}</div>
-      ${isPanel(session) ? '<p class="save-help-card">Picked = interested · Going = my final choice</p>' : ''}
+<div class="card-actions">${detailsButton(session)}${goingButton(session)}${saveButton(session)}</div>
     </article>`;
   }
 
@@ -213,59 +219,26 @@ const $schedule = byId('schedule');
     ).join('');
   }
 
-  function dailyOverview(rows) {
-    if (!rows.length) return '';
-    const day = rows[0].day;
-    const filtered = state.query.trim() || state.topic;
-    const dayRowsAll = sessions.filter(session => session.day === day);
-    const dayRows = dayRowsAll
-      .filter(session => state.showBreaks || session.kind !== 'Break')
-      .filter(session => {
-        if (!filtered) return true;
-        const index = sessions.indexOf(session);
-        return matchesFilters(session, index);
-      })
-      .sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || (a.number || 0) - (b.number || 0));
-    const times = [...new Set(dayRows.map(session => `${session.start}|${session.end}`))].sort();
-    const body = times.map(key => {
-      const [start, end] = key.split('|');
-      const rowStatus = dayRowsAll.some(session => session.start === start && session.end === end && state.going.has(session.id)) ? 'going' : dayRowsAll.some(session => session.start === start && session.end === end && state.saved.has(session.id)) ? 'picked' : 'available';
-      const slot = dayRows.filter(session => session.start === start && session.end === end);
-      const panels = slot.filter(isPanel);
-      const conference = slot.filter(session => !isPanel(session));
-      const myPicks = panels.filter(session => state.going.has(session.id) || state.saved.has(session.id));
-      const alternatives = panels.filter(session => !state.going.has(session.id) && !state.saved.has(session.id));
-      const timeText = sessionRange({ start, end });
-      const conferenceText = conference.length
-        ? conference.map(session => `<span class="overview-event">${escapeHTML(session.title)}<small>${escapeHTML(session.room || session.location || '')}</small></span>`).join('')
-        : '<span class="overview-dash">—</span>';
-      const myPickText = myPicks.length
-        ? myPicks.map(session => {
-            const status = attendanceStatus(session);
-            return `<span class="overview-pick"><span class="status-badge status-${status}">${attendanceLabel(status)}</span> ${escapeHTML(session.title)}<small>Room ${escapeHTML(session.number)} · ${escapeHTML(session.room)}</small>${status === 'picked' && !state.going.has(session.id) ? `<button type="button" class="overview-going-button" data-going="${session.id}" aria-label="Mark ${escapeHTML(session.title)} as going">I’m going</button>` : ''}</span>`;
-          }).join('')
-        : `<span class="overview-dash">${panels.length ? 'No pick yet' : '—'}</span>`;
-      const optionsText = alternatives.length
-        ? `<details class="overview-options"><summary>${alternatives.length} other panel${alternatives.length === 1 ? '' : 's'}</summary>${alternatives.map(session => `<span class="overview-option">${escapeHTML(session.title)}<small>Room ${escapeHTML(session.number)} · ${escapeHTML(session.room)}</small></span>`).join('')}</details>`
-        : `<span class="overview-dash">${panels.length ? 'No alternatives' : 'No panel'}</span>`;
-      return `<tr data-status="${rowStatus}">
-        <th scope="row" data-label="Time">${escapeHTML(timeText)}</th>
-        <td data-label="Conference event">${conferenceText}</td>
-        <td data-label="My pick">${myPickText}</td>
-        <td data-label="Other options">${optionsText}</td>
-      </tr>`;
-    }).join('');
-    return `<section class="day-overview" aria-labelledby="overview-${day}">
+  function myRouteTable() {
+    const route = sessions.filter(session => state.going.has(session.id))
+      .sort((a, b) => a.day - b.day || a.start.localeCompare(b.start) || a.end.localeCompare(b.end));
+    if (!route.length) return '';
+    const body = route.map(session => `<tr>
+      <th scope="row" data-label="When">${escapeHTML(DAY_LABELS[session.day])} · ${escapeHTML(sessionRange(session))}</th>
+      <td data-label="Where">Room ${escapeHTML(session.number)} · ${escapeHTML(session.room)}</td>
+      <td data-label="Panel">${escapeHTML(session.title)}</td>
+    </tr>`).join('');
+    return `<section class="day-overview" aria-labelledby="my-route">
       <div class="overview-heading">
         <div>
-          <p class="section-kicker">Day at a glance</p>
-          <h2 id="overview-${day}">${escapeHTML(DAY_FULL[day])}</h2>
+          <p class="section-kicker">My route</p>
+          <h2 id="my-route">Where I’m going</h2>
         </div>
-        <p>${filtered ? 'Filtered view: showing the sessions that match your search or topic.' : 'Your route, conference events and every other panel choice for the day.'}</p>
+        <p>Your final “Going” choices, with time and room.</p>
       </div>
       <table class="overview-table">
-        <caption class="sr-only">${escapeHTML(DAY_FULL[day])} conference overview with time, conference events, my picks and other panel options</caption>
-        <thead><tr><th scope="col">Time</th><th scope="col">Conference event</th><th scope="col">My pick</th><th scope="col">Other options</th></tr></thead>
+        <caption class="sr-only">My final conference route with date, time, room and panel</caption>
+        <thead><tr><th scope="col">When</th><th scope="col">Where</th><th scope="col">Panel</th></tr></thead>
         <tbody>${body}</tbody>
       </table>
     </section>`;
@@ -291,17 +264,14 @@ const $schedule = byId('schedule');
       const [bd, bs, be] = b.split('|');
       return Number(ad) - Number(bd) || as.localeCompare(bs) || ae.localeCompare(be);
     });
-    const overviewRows = state.day === 'all'
-      ? [8, 9, 10].map(day => sessions.filter(session => session.day === day))
-      : Number.isInteger(Number(state.day)) && state.day !== 'saved'
-        ? [sessions.filter(session => session.day === Number(state.day))]
-        : [];
-    $schedule.innerHTML = overviewRows.map(rows => dailyOverview(rows)).join('') + (sortedGroups.map(([, rows]) => {
+    $schedule.innerHTML = (state.day === 'saved' ? myRouteTable() : '') + (sortedGroups.map(([, rows]) => {
       const first = rows[0];
       const peers = rows.filter(isPanel).length;
       const note = peers > 1 ? `${peers} parallel panels` : peers === 1 ? '1 parallel panel' : '';
       return `<section class="slot" aria-label="${escapeHTML(DAY_FULL[first.day])}, ${escapeHTML(sessionRange(first))}">
         <div class="slot-heading"><h2>${escapeHTML(DAY_LABELS[first.day])} · ${escapeHTML(sessionRange(first))}</h2>${note ? `<p class="slot-count">${escapeHTML(note)}</p>` : ''}</div>
+        ${slotMiniTable(rows)}
+        ${rows.some(isPanel) ? '<p class="slot-chooser-help">Choose one panel for this timeslot and tap “I’m going”.</p>' : ''}
         <div class="session-grid">${rows.map(card).join('')}</div>
       </section>`;
     }).join('') || `<div class="empty-state"><h3>${state.day === 'saved' && !state.saved.size ? 'No picks yet' : 'No sessions found'}</h3><p>${state.day === 'saved' && !state.saved.size ? 'Choose “Save to my picks” on any session to build your personal schedule.' : 'Try another day, clear the search, or reset the filters.'}</p></div>`);
@@ -360,7 +330,6 @@ const $schedule = byId('schedule');
         ${panel ? `<p><strong>Chair:</strong> ${escapeHTML(session.chair || 'See program')}</p><p><strong>Papers:</strong> ${session.papers.length}</p>` : people}
       </div>
       <div class="dialog-actions">${isPanel(session) ? goingButton(session) + saveButton(session) + `<span class="save-help">Picked = interested · Going = my final choice for this timeslot</span>` : saveButton(session)}<button type="button" class="button" data-share-session="${session.id}" aria-label="Share ${escapeHTML(session.title)}">Share this session</button></div>
-      ${isPanel(session) ? whenWhereTable(session) : ''}
       ${conflicts.length ? `<p class="conflict">Clashes with saved session${conflicts.length === 1 ? '' : 's'}: ${escapeHTML(conflicts.map(s => s.title).join('; '))}</p>` : ''}
       <p class="source-line"><a href="${sourceLink(session)}" target="_blank" rel="noopener">Conference program p. ${session.page} ↗</a>${session.ap ? ` <a href="${abstractLink(session)}" target="_blank" rel="noopener">Abstract booklet p. ${session.ap} ↗</a>` : ''}</p>
       ${overviews}
