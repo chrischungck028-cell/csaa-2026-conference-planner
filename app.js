@@ -18,8 +18,9 @@
     9: 'Wednesday 9 December',
     10: 'Thursday 10 December',
   };
-  const STORAGE_KEY = 'csaa26-my-picks-v2';
-  const $schedule = byId('schedule');
+const STORAGE_KEY = 'csaa26-my-picks-v2';
+const GOING_KEY = 'csaa26-going-v1';
+const $schedule = byId('schedule');
   const $dialog = byId('session-dialog');
   const $search = byId('search');
   const $topic = byId('topic');
@@ -34,12 +35,17 @@
     topic: '',
     showBreaks: false,
     saved: new Set(),
+    going: new Set(),
   };
 
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     if (Array.isArray(saved)) {
       state.saved = new Set(saved.filter(id => Number.isInteger(id) && sessions.some(s => s.id === id)));
+    }
+    const going = JSON.parse(localStorage.getItem(GOING_KEY) || '[]');
+    if (Array.isArray(going)) {
+      state.going = new Set(going.filter(id => Number.isInteger(id) && sessions.some(s => s.id === id && isPanel(s))));
     }
   } catch (_) {}
 
@@ -80,11 +86,33 @@
   }
 
   function conflictsFor(session) {
-    return sessions.filter(other => state.saved.has(other.id) && overlaps(session, other));
+    return sessions.filter(other => (state.saved.has(other.id) || state.going.has(other.id)) && overlaps(session, other));
   }
 
   function isPanel(session) {
     return session.kind === 'Panel';
+  }
+
+  function attendanceStatus(session) {
+    if (state.going.has(session.id)) return 'going';
+    if (state.saved.has(session.id)) return 'picked';
+    return 'available';
+  }
+
+  function attendanceLabel(status) {
+    return status === 'going' ? 'Going' : status === 'picked' ? 'Picked' : 'Available';
+  }
+
+  function whenWhereTable(session) {
+    const status = attendanceStatus(session);
+    const room = session.room || session.location || 'See program';
+    return `<table class="when-where" aria-label="When and where for ${escapeHTML(session.title)}">
+      <tbody>
+        <tr><th scope="row">When</th><td>${escapeHTML(DAY_LABELS[session.day])} · ${escapeHTML(sessionRange(session))}</td></tr>
+        <tr><th scope="row">Where</th><td>${escapeHTML(room)}${session.location && session.location !== room ? `<span class="table-subline">${escapeHTML(session.location)}</span>` : ''}</td></tr>
+        <tr><th scope="row">My plan</th><td><span class="status-badge status-${status}">${attendanceLabel(status)}</span></td></tr>
+      </tbody>
+    </table>`;
   }
 
   function sourceLink(session) {
@@ -105,6 +133,15 @@
     const action = saved ? 'Remove' : 'Save';
     const preposition = saved ? 'from' : 'to';
     return `<button type="button" class="button save-button ${extraClass}" data-save="${session.id}" aria-pressed="${saved}" aria-label="${action} ${escapeHTML(session.title)} ${preposition} my picks">${saved ? 'Saved ✓' : 'Save to my picks'}</button>`;
+  }
+
+  function goingButton(session, extraClass = '') {
+    if (!isPanel(session)) return '';
+    const going = state.going.has(session.id);
+    const action = going ? 'Remove' : 'Mark';
+    const preposition = going ? 'from' : 'as';
+    const suffix = going ? 'my route' : 'going';
+    return `<button type="button" class="button going-button ${extraClass}" data-going="${session.id}" aria-pressed="${going}" aria-label="${action} ${escapeHTML(session.title)} ${preposition} ${suffix}">${going ? 'Going ✓' : 'I’m going'}</button>`;
   }
 
   function paperPreview(session) {
@@ -144,16 +181,18 @@
       </div>
       <h3>${escapeHTML(session.title)}</h3>
       <div class="card-meta"><p>${escapeHTML(sessionRange(session))} · ${escapeHTML(DAY_LABELS[session.day])}</p><p>${locationLink(session)}</p>${panelFacts}${people}</div>
+      ${whenWhereTable(session)}
       ${paperPreview(session)}
       ${conflicts.length ? `<p class="conflict">Clashes with ${escapeHTML(conflicts.map(s => s.title).join('; '))}</p>` : ''}
       ${tagButtons ? `<div class="tags" aria-label="Topics">${tagButtons}</div>` : ''}
-      <div class="card-actions">${detailsButton(session)}${saveButton(session)}</div>
+      <div class="card-actions">${detailsButton(session)}${goingButton(session)}${saveButton(session)}</div>
+      ${isPanel(session) ? '<p class="save-help-card">Picked = interested · Going = my final choice</p>' : ''}
     </article>`;
   }
 
   function matchesFilters(session, index) {
     if (state.day === 'saved') {
-      if (!state.saved.has(session.id)) return false;
+      if (!state.saved.has(session.id) && !state.going.has(session.id)) return false;
     } else if (state.day !== 'all' && Number(state.day) !== session.day) {
       return false;
     }
@@ -172,6 +211,64 @@
     byId('days').innerHTML = buttons.map(([id, label]) =>
       `<button type="button" data-day="${id}" class="${id === 'saved' ? 'saved-tab' : ''}" aria-pressed="${state.day === id}">${escapeHTML(label)}</button>`
     ).join('');
+  }
+
+  function dailyOverview(rows) {
+    if (!rows.length) return '';
+    const day = rows[0].day;
+    const filtered = state.query.trim() || state.topic;
+    const dayRowsAll = sessions.filter(session => session.day === day);
+    const dayRows = dayRowsAll
+      .filter(session => state.showBreaks || session.kind !== 'Break')
+      .filter(session => {
+        if (!filtered) return true;
+        const index = sessions.indexOf(session);
+        return matchesFilters(session, index);
+      })
+      .sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || (a.number || 0) - (b.number || 0));
+    const times = [...new Set(dayRows.map(session => `${session.start}|${session.end}`))].sort();
+    const body = times.map(key => {
+      const [start, end] = key.split('|');
+      const rowStatus = dayRowsAll.some(session => session.start === start && session.end === end && state.going.has(session.id)) ? 'going' : dayRowsAll.some(session => session.start === start && session.end === end && state.saved.has(session.id)) ? 'picked' : 'available';
+      const slot = dayRows.filter(session => session.start === start && session.end === end);
+      const panels = slot.filter(isPanel);
+      const conference = slot.filter(session => !isPanel(session));
+      const myPicks = panels.filter(session => state.going.has(session.id) || state.saved.has(session.id));
+      const alternatives = panels.filter(session => !state.going.has(session.id) && !state.saved.has(session.id));
+      const timeText = sessionRange({ start, end });
+      const conferenceText = conference.length
+        ? conference.map(session => `<span class="overview-event">${escapeHTML(session.title)}<small>${escapeHTML(session.room || session.location || '')}</small></span>`).join('')
+        : '<span class="overview-dash">—</span>';
+      const myPickText = myPicks.length
+        ? myPicks.map(session => {
+            const status = attendanceStatus(session);
+            return `<span class="overview-pick"><span class="status-badge status-${status}">${attendanceLabel(status)}</span> ${escapeHTML(session.title)}<small>Room ${escapeHTML(session.number)} · ${escapeHTML(session.room)}</small>${status === 'picked' && !state.going.has(session.id) ? `<button type="button" class="overview-going-button" data-going="${session.id}" aria-label="Mark ${escapeHTML(session.title)} as going">I’m going</button>` : ''}</span>`;
+          }).join('')
+        : `<span class="overview-dash">${panels.length ? 'No pick yet' : '—'}</span>`;
+      const optionsText = alternatives.length
+        ? `<details class="overview-options"><summary>${alternatives.length} other panel${alternatives.length === 1 ? '' : 's'}</summary>${alternatives.map(session => `<span class="overview-option">${escapeHTML(session.title)}<small>Room ${escapeHTML(session.number)} · ${escapeHTML(session.room)}</small></span>`).join('')}</details>`
+        : `<span class="overview-dash">${panels.length ? 'No alternatives' : 'No panel'}</span>`;
+      return `<tr data-status="${rowStatus}">
+        <th scope="row" data-label="Time">${escapeHTML(timeText)}</th>
+        <td data-label="Conference event">${conferenceText}</td>
+        <td data-label="My pick">${myPickText}</td>
+        <td data-label="Other options">${optionsText}</td>
+      </tr>`;
+    }).join('');
+    return `<section class="day-overview" aria-labelledby="overview-${day}">
+      <div class="overview-heading">
+        <div>
+          <p class="section-kicker">Day at a glance</p>
+          <h2 id="overview-${day}">${escapeHTML(DAY_FULL[day])}</h2>
+        </div>
+        <p>${filtered ? 'Filtered view: showing the sessions that match your search or topic.' : 'Your route, conference events and every other panel choice for the day.'}</p>
+      </div>
+      <table class="overview-table">
+        <caption class="sr-only">${escapeHTML(DAY_FULL[day])} conference overview with time, conference events, my picks and other panel options</caption>
+        <thead><tr><th scope="col">Time</th><th scope="col">Conference event</th><th scope="col">My pick</th><th scope="col">Other options</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </section>`;
   }
 
   function render() {
@@ -194,7 +291,12 @@
       const [bd, bs, be] = b.split('|');
       return Number(ad) - Number(bd) || as.localeCompare(bs) || ae.localeCompare(be);
     });
-    $schedule.innerHTML = sortedGroups.map(([, rows]) => {
+    const overviewRows = state.day === 'all'
+      ? [8, 9, 10].map(day => sessions.filter(session => session.day === day))
+      : Number.isInteger(Number(state.day)) && state.day !== 'saved'
+        ? [sessions.filter(session => session.day === Number(state.day))]
+        : [];
+    $schedule.innerHTML = overviewRows.map(rows => dailyOverview(rows)).join('') + (sortedGroups.map(([, rows]) => {
       const first = rows[0];
       const peers = rows.filter(isPanel).length;
       const note = peers > 1 ? `${peers} parallel panels` : peers === 1 ? '1 parallel panel' : '';
@@ -202,16 +304,17 @@
         <div class="slot-heading"><h2>${escapeHTML(DAY_LABELS[first.day])} · ${escapeHTML(sessionRange(first))}</h2>${note ? `<p class="slot-count">${escapeHTML(note)}</p>` : ''}</div>
         <div class="session-grid">${rows.map(card).join('')}</div>
       </section>`;
-    }).join('') || `<div class="empty-state"><h3>${state.day === 'saved' && !state.saved.size ? 'No picks yet' : 'No sessions found'}</h3><p>${state.day === 'saved' && !state.saved.size ? 'Choose “Save to my picks” on any session to build your personal schedule.' : 'Try another day, clear the search, or reset the filters.'}</p></div>`;
+    }).join('') || `<div class="empty-state"><h3>${state.day === 'saved' && !state.saved.size ? 'No picks yet' : 'No sessions found'}</h3><p>${state.day === 'saved' && !state.saved.size ? 'Choose “Save to my picks” on any session to build your personal schedule.' : 'Try another day, clear the search, or reset the filters.'}</p></div>`);
 
     const savedTools = byId('saved-tools');
     savedTools.hidden = state.day !== 'saved';
     if (state.day === 'saved') {
       const savedSessions = sessions.filter(s => state.saved.has(s.id));
-      const clashes = savedSessions.filter(s => conflictsFor(s).some(other => isPanel(s) === isPanel(other))).length;
-      byId('saved-summary').textContent = state.saved.size
-        ? `${state.saved.size} saved session${state.saved.size === 1 ? '' : 's'}${clashes ? ` · ${clashes} with time clashes` : ' · no time clashes'}. This schedule is saved only in this browser.`
-        : 'No sessions saved yet. Browse the days and save the panels, keynotes or events you want.';
+      const clashes = savedSessions.filter(s => state.going.has(s.id) && conflictsFor(s).some(other => state.going.has(other.id) && isPanel(s) === isPanel(other))).length;
+      const goingCount = sessions.filter(session => state.going.has(session.id)).length;
+      byId('saved-summary').textContent = state.saved.size || goingCount
+        ? `${goingCount} going · ${state.saved.size} picked${clashes ? ` · ${clashes} with time clashes` : ''}. Your choices are saved only in this browser.`
+        : 'No sessions saved yet. Browse the days, save panels to your picks, then mark “I’m going” for your final route.';
     }
   }
 
@@ -256,7 +359,8 @@
         <p><strong>Time:</strong> ${escapeHTML(sessionRange(session))} · Sydney (AEDT)</p>
         ${panel ? `<p><strong>Chair:</strong> ${escapeHTML(session.chair || 'See program')}</p><p><strong>Papers:</strong> ${session.papers.length}</p>` : people}
       </div>
-      <div class="dialog-actions">${saveButton(session)}<button type="button" class="button" data-share-session="${session.id}" aria-label="Share ${escapeHTML(session.title)}">Share this session</button></div>
+      <div class="dialog-actions">${isPanel(session) ? goingButton(session) + saveButton(session) + `<span class="save-help">Picked = interested · Going = my final choice for this timeslot</span>` : saveButton(session)}<button type="button" class="button" data-share-session="${session.id}" aria-label="Share ${escapeHTML(session.title)}">Share this session</button></div>
+      ${isPanel(session) ? whenWhereTable(session) : ''}
       ${conflicts.length ? `<p class="conflict">Clashes with saved session${conflicts.length === 1 ? '' : 's'}: ${escapeHTML(conflicts.map(s => s.title).join('; '))}</p>` : ''}
       <p class="source-line"><a href="${sourceLink(session)}" target="_blank" rel="noopener">Conference program p. ${session.page} ↗</a>${session.ap ? ` <a href="${abstractLink(session)}" target="_blank" rel="noopener">Abstract booklet p. ${session.ap} ↗</a>` : ''}</p>
       ${overviews}
@@ -272,12 +376,43 @@
     } catch (_) {}
   }
 
+  function persistGoing() {
+    try {
+      localStorage.setItem(GOING_KEY, JSON.stringify([...state.going]));
+    } catch (_) {}
+  }
+
+  function toggleGoing(id) {
+    const session = sessions.find(s => s.id === id);
+    if (!session || !isPanel(session)) return;
+    if (state.going.has(id)) {
+      state.going.delete(id);
+      notify(`Removed “${session.title}” from your route`);
+    } else {
+      const replaced = sessions.filter(other => other.id !== id && state.going.has(other.id) && overlaps(session, other));
+      replaced.forEach(other => state.going.delete(other.id));
+      state.going.add(id);
+      state.saved.add(id);
+      persistSaved();
+      notify(replaced.length
+        ? `Going here instead of “${replaced[0].title}”`
+        : `Added “${session.title}” to your route`);
+    }
+    persistGoing();
+    render();
+    if ($dialog.open && byId('dialog-content').querySelector(`[data-save="${id}"]`)) {
+      showDetails(session);
+    }
+  }
+
   function toggleSaved(id) {
     const session = sessions.find(s => s.id === id);
     if (!session) return;
-    if (state.saved.has(id)) {
+    if (state.saved.has(id) && !state.going.has(id)) {
       state.saved.delete(id);
       notify(`Removed “${session.title}” from your picks`);
+    } else if (state.going.has(id)) {
+      notify(`“${session.title}” is in your route. Tap “Going ✓” to remove it from your route first.`);
     } else {
       state.saved.add(id);
       const clashes = conflictsFor(session).filter(other => isPanel(session) === isPanel(other));
@@ -374,7 +509,7 @@
   }
 
   function downloadCalendar() {
-    const savedSessions = sessions.filter(s => state.saved.has(s.id));
+    const savedSessions = sessions.filter(s => state.saved.has(s.id) || state.going.has(s.id));
     if (!savedSessions.length) {
       notify('Save at least one session first');
       return;
@@ -446,8 +581,10 @@
     state.day = 'saved';
     state.query = '';
     state.topic = '';
+    state.showBreaks = true;
     $search.value = '';
     $topic.value = '';
+    $showBreaks.checked = true;
     render();
     document.body.classList.add('printing-saved');
     setTimeout(() => {
@@ -513,6 +650,11 @@
     const save = event.target.closest('[data-save]');
     if (save) {
       toggleSaved(Number(save.dataset.save));
+      return;
+    }
+    const going = event.target.closest('[data-going]');
+    if (going) {
+      toggleGoing(Number(going.dataset.going));
       return;
     }
     const detail = event.target.closest('[data-detail]');

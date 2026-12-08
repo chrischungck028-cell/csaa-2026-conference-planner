@@ -10,7 +10,9 @@ A mobile-friendly planner for the Cultural Studies Association of Australasia Co
 - Compare panels in the same timeslot, with rooms, chairs and paper titles.
 - Read full paper abstracts for 186 of the 189 listed papers, including panel overviews where provided.
 - Search by paper, presenter, keyword, room or research interest.
-- Save sessions in the browser, spot timetable clashes, and switch to **My picks**.
+- See a compact **When / Where / My plan** table on every session card.
+- Use the **day-at-a-glance table** to compare conference events, your picks, and other panels in each timeslot.
+- Save sessions as **Picked**, then mark **I’m going** for one final panel per timeslot.
 - Download saved sessions as an `.ics` calendar file or print/save a PDF schedule.
 - Share the planner or a direct link to an individual session.
 - Open the original program and abstract booklet for verification.
