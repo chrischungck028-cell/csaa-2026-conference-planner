@@ -190,15 +190,15 @@
       const real = g.filter(x => !isBreak(x));
       if (!real.length) return;
       const t = range(g[0]);
+      const item = (x, mark) => out.push(t + (mark ? '  ✓' : ''), x.title, place(x), '');
       if (real.filter(isPanel).length > 1) {
         const pid = picks[slotKey(g[0])], ps = pid !== undefined ? sessions[pid] : null;
-        if (ps) out.push(t + '  ✓ ' + ps.title, '      ' + place(ps));
-        else out.push(t + '  Parallel sessions (not picked yet)');
+        if (ps) item(ps, true); else out.push(t, 'Parallel sessions (not picked yet)', '');
       } else {
-        real.forEach(x => out.push(t + '  ' + (picked(x) ? '✓ ' : '') + x.title, '      ' + place(x)));
+        real.forEach(x => item(x, picked(x)));
       }
     });
-    out.push('', 'Plan yours / add my picks: ' + link);
+    out.push('Plan yours / add my picks: ' + link);
     return out.join('\n');
   }
   async function sharePicks() {
