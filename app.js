@@ -10,6 +10,7 @@
   const isPanel = s => s.kind === 'Panel';
   const slotKey = s => s.day + '-' + s.start;
   const range = s => s.end ? s.start + '–' + s.end : s.start;
+  const place = s => (s.location || s.room || '').replace(/^UTS /, '');
   const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 
   const text = sessions.map(s => [s.title, s.talk, s.room, s.location, s.chair, s.kind, (s.people || []).flat().join(' '),
@@ -77,13 +78,13 @@
       if (real.filter(isPanel).length > 1) {
         const pid = picks[slotKey(f)], ps = pid !== undefined ? sessions[pid] : null;
         if (ps) return '<tr class="' + live + '">' + t + '<td class="what"><button class="row-btn" data-detail="' + ps.id + '"><span class="badge picked">✓ Picked</span><b>' + esc(ps.title) + '</b>' +
-          '<small>Room ' + ps.number + ' · ' + esc(ps.room) + '</small></button></td></tr>';
+          '<small>' + esc(place(ps)) + '</small></button></td></tr>';
         return '<tr class="' + live + '">' + t + '<td class="what open-slot"><button class="row-btn" data-goto="' + slotKey(f) + '"><b>Parallel sessions</b>' +
           '<small>Not picked yet · ' + real.length + ' panels · <span class="choose">Choose ›</span></small></button></td></tr>';
       }
       return real.map(x => '<tr class="' + (isLive(x) ? 'now' : '') + '">' + t + '<td class="what"><button class="row-btn" data-detail="' + x.id + '">' +
         (picked(x) ? '<span class="badge picked">✓ Picked</span>' : '<span class="badge kind">' + esc(['Keynote', 'Plenary', 'Film'].includes(x.kind) ? x.kind : 'Event') + '</span>') + '<b>' + esc(x.title) + '</b>' +
-        '<small>' + esc(x.room) + '</small></button></td></tr>').join('');
+        '<small>' + esc(place(x)) + '</small></button></td></tr>').join('');
     }).join('');
     byId('timeline').innerHTML = rows;
     const all = pickList(picks);
@@ -118,7 +119,7 @@
     const who = people.length > 120 ? people.slice(0, 117).replace(/\s+\S*$/, '') + '…' : people;
     const q = search.value.trim().toLowerCase();
     return '<article class="card' + (picked(s) ? ' picked' : '') + (isPanel(s) ? '' : ' special') + '">' +
-      '<div class="where"><span>' + (s.number ? 'Room ' + s.number : esc(s.kind)) + '</span><span>' + esc(s.room) + '</span></div>' +
+      '<div class="where">' + (isPanel(s) ? '' : '<b>' + esc(s.kind) + '</b> · ') + esc(place(s)) + '</div>' +
       '<h4>' + esc(s.title) + '</h4>' +
       '<div class="tags">' + (s.tags || []).filter(t => !NOISE.has(t)).map(t => '<button type="button" class="tag' + (q === '#' + t.toLowerCase() ? ' hit' : '') + '" data-tag="' + esc(t) + '">#' + esc(t) + '</button>').join('') + '</div>' +
       (who ? '<p class="who">' + (isPanel(s) ? (s.papers || []).length + ' papers · ' : '') + esc(who) + '</p>' : '') +
@@ -150,7 +151,7 @@
   function showDetails(id) {
     const s = sessions[id];
     const paras = arr => (arr || []).map(p => '<p>' + esc(p) + '</p>').join('');
-    let body = '<p class="meta">' + DAY_LABEL[s.day] + ' · ' + range(s) + ' · ' + (s.number ? 'Parallel Room ' + s.number + ' · ' : '') + esc(s.location || s.room) + '</p>' +
+    let body = '<p class="meta">' + DAY_LABEL[s.day] + ' · ' + range(s) + ' · ' + esc(place(s)) + (s.room && s.room !== place(s) && /\d/.test(s.room) ? ' (' + esc(s.room) + ')' : '') + '</p>' +
       '<h2 id="d-title">' + esc(s.title) + '</h2>' +
       (s.talk ? '<p class="talk">' + esc(s.talk) + '</p>' : '') +
       '<p class="meta">' + [s.chair ? 'Chair: ' + esc(s.chair) : '', ...(s.people || []).filter(([r]) => r && !(r === 'Chair' && s.chair)).map(([r, n]) => esc(r) + ': ' + esc(n))].filter(Boolean).join(' · ') + '</p>' +
@@ -182,10 +183,36 @@
       await navigator.clipboard.writeText(url); notify('Link copied — paste it to your friends');
     } catch (e) { if (e?.name !== 'AbortError') prompt('Copy this link:', url); }
   }
-  function sharePicks() {
-    const list = pickList(picks);
-    if (!list.length) return shareLink(base(), 'CSAA 2026 Conference Planner');
-    shareLink(base() + '?picks=' + list.map(s => s.id).join(','), 'My CSAA 2026 picks');
+  // Plain text that reads well in WhatsApp: *bold* title, one line per item + its place, breaks left out.
+  function dayText(link) {
+    const out = ['*' + 'CSAA 2026' + ' · My day · ' + DAY_LABEL[day] + '*', ''];
+    groupsOf(day).forEach(g => {
+      const real = g.filter(x => !isBreak(x));
+      if (!real.length) return;
+      const t = range(g[0]);
+      if (real.filter(isPanel).length > 1) {
+        const pid = picks[slotKey(g[0])], ps = pid !== undefined ? sessions[pid] : null;
+        if (ps) out.push(t + '  ✓ ' + ps.title, '      ' + place(ps));
+        else out.push(t + '  Parallel sessions (not picked yet)');
+      } else {
+        real.forEach(x => out.push(t + '  ' + (picked(x) ? '✓ ' : '') + x.title, '      ' + place(x)));
+      }
+    });
+    out.push('', 'Plan yours / add my picks: ' + link);
+    return out.join('\n');
+  }
+  async function sharePicks() {
+    const ids = pickList(picks).map(s => s.id);
+    const link = base() + (ids.length ? '?picks=' + ids.join(',') : '');
+    const text = dayText(link);
+    try { await navigator.clipboard.writeText(text); notify('My day copied — paste it into WhatsApp'); }
+    catch (e) { showCopyBox(text); }
+  }
+  function showCopyBox(text) { // clipboard blocked: let the user copy by hand
+    byId('d-body').innerHTML = '<h2 id="d-title">Copy and paste</h2><textarea class="copybox" readonly rows="14">' + esc(text) + '</textarea>';
+    dialog.dataset.id = '';
+    if (!dialog.open) dialog.showModal();
+    const ta = dialog.querySelector('textarea'); ta.focus(); ta.select();
   }
   function downloadICS() {
     const list = pickList(picks);

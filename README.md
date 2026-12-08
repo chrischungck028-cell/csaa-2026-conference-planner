@@ -6,7 +6,8 @@ A mobile-friendly planner for the Cultural Studies Association of Australasia Co
 
 ## What it does
 
-- **My day at the top:** a simple timeline of the selected day. Parallel slots show only the panel you picked (or “Parallel sessions · Not picked yet”); keynotes, plenaries and events are always listed and marked ✓ Picked when chosen. One pick per timeslot; share as a link or export to your calendar (.ics).
+- **My day at the top:** a simple timeline of the selected day. Parallel slots show only the panel you picked (or “Parallel sessions · Not picked yet”); keynotes, plenaries and events are always listed and marked ✓ Picked when chosen. One pick per timeslot. **Share** copies your day as short chat text (WhatsApp-ready, one line per item with its place, plus a link that lets friends add your picks); **Calendar** exports .ics.
+- **Readable places:** rooms shown as “Building 11 · Level 00 · Room 405” (room code kept in Details).
 - **Short panel cards:** room, title, 5–6 hashtags that say what the panel is about, and the presenters. Tap a hashtag to see every session with that tag across all days.
 - **Details:** panel overview, every paper with its full abstract (186 of 189), keynote and plenary abstracts and speakers, and links to the program and abstract booklet pages.
 - **Campus map** and essentials at the bottom.

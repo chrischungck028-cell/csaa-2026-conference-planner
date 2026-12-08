@@ -101,7 +101,8 @@ h1 span { color: var(--accent); -webkit-text-stroke: 2px var(--ink); }
 .card { background: var(--white); border-radius: var(--r); padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
 .card.picked { box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--accent); }
 .card.special { background: var(--cream); }
-.card .where { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--label2); }
+.card .where { font-size: 13px; font-weight: 500; color: var(--label2); }
+.card .where b { font-weight: 700; color: var(--ink); }
 .card h4 { margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700; }
 .card .tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .card .who { font-size: 13px; color: var(--label2); line-height: 1.35; }
@@ -139,6 +140,7 @@ dialog::backdrop { background: rgba(20, 10, 10, .45); }
 #d-body article p + p { margin-top: 8px; }
 #d-body .missing { color: var(--label2); font-style: italic; }
 #d-body .program { white-space: pre-line; }
+.copybox { width: 100%; font: 15px/1.45 var(--sys); border: .5px solid var(--hair); border-radius: 12px; padding: 10px; margin-top: 8px; }
 #d-body .src { font-size: 14px; margin-top: 16px; }
 
 .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 160%); background: rgba(40, 20, 20, .92); color: #fff; padding: 10px 16px; border-radius: 14px; font-size: 15px; font-weight: 600; transition: transform .25s; z-index: 50; }
