@@ -6,16 +6,10 @@ A mobile-friendly planner for the Cultural Studies Association of Australasia Co
 
 ## What it does
 
-- Browse all 60 parallel-panel slots across the three conference days.
-- Compare panels in the same timeslot, with rooms, chairs and paper titles.
-- Read full paper abstracts for 186 of the 189 listed papers, including panel overviews where provided.
-- Search by paper, presenter, keyword, room or research interest.
-- See one compact mini table per timeslot, showing room, panel and your **Available / Picked / Going** plan.
-- Keep the existing panel cards and hashtag filters, with one “Going” choice per timeslot.
-- Save sessions as **Picked**, then mark **I’m going** for one final panel per timeslot.
-- Download saved sessions as an `.ics` calendar file or print/save a PDF schedule.
-- Share the planner or a direct link to an individual session.
-- Open the original program and abstract booklet for verification.
+- **My picks at the top:** one pick per timeslot (picking another panel in the same slot swaps it). Share your picks as a link — friends can add them to their own list — or export them to your calendar (.ics).
+- **Short panel cards:** room, title, 5–6 hashtags that say what the panel is about, and the presenters. Tap a hashtag to see every session with that tag across all days.
+- **Details:** panel overview, every paper with its full abstract (186 of 189), keynote and plenary abstracts and speakers, and links to the program and abstract booklet pages.
+- **Search** across all days by topic, paper, person or room. The current Sydney day opens first and the running session is marked "Now".
 
 ## Source notes
 
@@ -32,13 +26,11 @@ Session times are Sydney local time (AEDT). Check the official documents for lat
 ## Files
 
 - `index.html` — page structure
-- `styles.css` — program-inspired visual design and responsive layout
-- `app.js` — filtering, search, saved picks, sharing, calendar export and print view
+- `styles.css` — program-inspired visual design (mobile first)
+- `app.js` — schedule, hashtags, search, My picks, sharing and calendar export
 - `data.js` — browser-ready conference data
 - `data.json` — readable copy of the conference data
 - `program.pdf` — conference program
 - `abstracts.pdf` — abstract booklet
 
 No build step, package install, tracking or server is required. Saved picks use `localStorage` and stay in the current browser.
-
-The iPhone layout keeps the program-inspired colours and typography while using larger body text, 44–48 px touch targets, safe-area spacing and a bottom-sheet detail view. Desktop styling is unchanged.

@@ -218,11 +218,11 @@
       "day": 8,
       "start": "09:15",
       "end": "11:00",
-      "title": "Welcome and Keynote: DENISE TANG",
+      "title": "Welcome and Keynote: Denise Tse-Shang Tang",
       "room": "CB11.00.405",
       "kind": "Keynote",
       "page": 8,
-      "details": "Cultural Studies Association of Australasia Conference\n\n\n\nkeynotes\n Professor Denise Tse-Shang Tang\n Chaired by Dr Tingting Liu\n                                                                                                    9:15-11:00 | TUE DEC 8\n Longing to connect: Crossing generations and making impact\n How does ethnographic research on older Chinese women with same-sex desire resonate                           CB11.00.405\n with what is happening in our current world? What can Cultural Studies teach us about\n conducting research across different cultural contexts? How does an archive of queer\n women’s lives speak to survival and resilience, then and now? In her keynote, Professor\n Tang explores the lives of older women with same-sex desire born between the 1930s and\n the 1960s in Hong Kong, Singapore and Taiwan. Through stories of love, intimacy, family\n obligations and personal respectability, Tang presents narrative accounts and analysis that\n complicate cultural notions of romance and desire at the intersections of gender roles,\n social class and history. These narratives do not remain in the past. They show how\n various forms of power move across time, place and culture to suppress, downplay and\n stigmatise gender, sexuality and desire. The talk also discusses Tang’s role as Co-\n Producer of the film All Shall Be Well, and how her research informed the making of the\n film. Through sharing research across generations, the keynote considers how scholarship\n can engage communities and make public impact.\n\n Denise Tse-Shang Tang is Professor and Department Head of Cultural Studies at\n Lingnan University, Hong Kong and author of Everyday Erotics: Older Chinese Women and\n Same-Sex Desire (Duke University Press, 2026). Her research specializes on lesbian\n desires and transgender masculinities in an inter-Asian context. Prior to entering\n academia, Tang was HIV testing counsellor and treatment advocate for communities\n including Asian & Pacific Islander LGBTQI+, survivors of sexual violence, First Nations\n women, queer youth and incarcerated Asian youth.",
+      "details": "",
       "id": 11,
       "location": "UTS Building 11 · Level 00 · Room 405",
       "people": [
@@ -239,6 +239,13 @@
         "QueerLives",
         "Ethnography",
         "IntergenerationalResearch"
+      ],
+      "talk": "Longing to connect: Crossing generations and making impact",
+      "about": [
+        "How does ethnographic research on older Chinese women with same-sex desire resonate with what is happening in our current world? What can Cultural Studies teach us about conducting research across different cultural contexts? How does an archive of queer women’s lives speak to survival and resilience, then and now? In her keynote, Professor Tang explores the lives of older women with same-sex desire born between the 1930s and the 1960s in Hong Kong, Singapore and Taiwan. Through stories of love, intimacy, family obligations and personal respectability, Tang presents narrative accounts and analysis that complicate cultural notions of romance and desire at the intersections of gender roles, social class and history. These narratives do not remain in the past. They show how various forms of power move across time, place and culture to suppress, downplay and stigmatise gender, sexuality and desire. The talk also discusses Tang’s role as Co-Producer of the film All Shall Be Well, and how her research informed the making of the film. Through sharing research across generations, the keynote considers how scholarship can engage communities and make public impact."
+      ],
+      "bio": [
+        "Denise Tse-Shang Tang is Professor and Department Head of Cultural Studies at Lingnan University, Hong Kong and author of Everyday Erotics: Older Chinese Women and Same-Sex Desire (Duke University Press, 2026). Her research specializes on lesbian desires and transgender masculinities in an inter-Asian context. Prior to entering academia, Tang was HIV testing counsellor and treatment advocate for communities including Asian & Pacific Islander LGBTQI+, survivors of sexual violence, First Nations women, queer youth and incarcerated Asian youth."
       ]
     },
     {
@@ -302,11 +309,12 @@
       "ap": 1,
       "location": "UTS Building 10 · Level 07 · Room 101",
       "tags": [
-        "AI",
-        "Data",
-        "Feminism",
-        "Race",
-        "Climate"
+        "Love",
+        "Motherhood",
+        "Sufism",
+        "ArtPractice",
+        "MoreThanHuman",
+        "SocialMedia"
       ],
       "id": 13
     },
@@ -355,11 +363,12 @@
       "ap": 3,
       "location": "UTS Building 10 · Level 07 · Room 102",
       "tags": [
-        "Queer",
-        "Feminism",
-        "Climate",
-        "Labour",
-        "Affect"
+        "StudioGhibli",
+        "Anime",
+        "Japan",
+        "Girlhood",
+        "Boyhood",
+        "Gender"
       ],
       "id": 14
     },
@@ -408,11 +417,12 @@
       "ap": 4,
       "location": "UTS Building 10 · Level 07 · Room 104",
       "tags": [
-        "Queer",
-        "Feminism",
-        "Race",
-        "Labour",
-        "Affect"
+        "RightWing",
+        "USCultureWars",
+        "TradWives",
+        "Homeschooling",
+        "Beauty",
+        "Populism"
       ],
       "id": 15
     },
@@ -461,11 +471,12 @@
       "ap": 6,
       "location": "UTS Building 10 · Level 07 · Room 105",
       "tags": [
-        "Queer",
-        "Feminism",
-        "Race",
-        "Labour",
-        "Affect"
+        "Monsters",
+        "Literature",
+        "Otherness",
+        "Gender",
+        "Trans",
+        "Uncertainty"
       ],
       "id": 16
     },
@@ -508,10 +519,10 @@
       "ap": 8,
       "location": "UTS Building 10 · Level 02 · Room 320",
       "tags": [
-        "Queer",
-        "Feminism",
-        "Race",
-        "Labour",
+        "Masculinities",
+        "Softboys",
+        "Celebrity",
+        "Chalamet",
         "Affect"
       ],
       "id": 17
@@ -555,11 +566,12 @@
       "ap": 10,
       "location": "UTS Building 10 · Level 02 · Room 330",
       "tags": [
-        "Feminism",
-        "Labour",
-        "Affect",
-        "University",
-        "CreativePractice"
+        "SexualPolitics",
+        "Dworkin",
+        "OtomeGames",
+        "Porn",
+        "SexEducation",
+        "Feminism"
       ],
       "id": 18
     },
@@ -595,11 +607,11 @@
       "ap": 11,
       "location": "UTS Building 10 · Level 02 · Room 450",
       "tags": [
-        "Feminism",
-        "Race",
-        "Affect",
-        "CreativePractice",
-        "Health"
+        "PublicHealth",
+        "COVID19",
+        "BehaviouralEconomics",
+        "HealthPromotion",
+        "Platforms"
       ],
       "id": 19
     },
@@ -643,10 +655,10 @@
       "location": "UTS Building 11 · Level 00 · Room 405",
       "tags": [
         "AI",
-        "Labour",
-        "University",
-        "CreativePractice",
-        "Methods"
+        "Authorship",
+        "Publishing",
+        "Education",
+        "Writing"
       ],
       "id": 20
     },
@@ -711,11 +723,12 @@
       "ap": 14,
       "location": "UTS Building 10 · Level 07 · Room 101",
       "tags": [
-        "AI",
-        "Queer",
-        "Race",
-        "Labour",
-        "Affect"
+        "QueerScreens",
+        "TV",
+        "Horror",
+        "Adaptation",
+        "VerticalDrama",
+        "AI"
       ],
       "id": 22
     },
@@ -758,11 +771,12 @@
       "ap": 16,
       "location": "UTS Building 10 · Level 07 · Room 102",
       "tags": [
-        "Queer",
-        "Feminism",
-        "Race",
-        "Affect",
-        "PopularCulture"
+        "Misogyny",
+        "Manosphere",
+        "Looksmaxxing",
+        "AsianMasculinities",
+        "QueerGames",
+        "China"
       ],
       "id": 23
     },
@@ -805,11 +819,12 @@
       "ap": 18,
       "location": "UTS Building 10 · Level 07 · Room 104",
       "tags": [
-        "AI",
-        "Queer",
-        "Feminism",
-        "Race",
-        "Labour"
+        "Selfies",
+        "QueerArt",
+        "Labubu",
+        "Consumption",
+        "BeautyCulture",
+        "OnlineIdentity"
       ],
       "id": 24
     },
@@ -859,11 +874,11 @@
       "ap": 19,
       "location": "UTS Building 10 · Level 07 · Room 105",
       "tags": [
-        "Data",
-        "Affect",
-        "CreativePractice",
-        "Activism",
-        "PopularCulture"
+        "Misinformation",
+        "Fandom",
+        "Celebrity",
+        "Polarisation",
+        "SocialMedia"
       ],
       "id": 25
     },
@@ -906,11 +921,11 @@
       "ap": 22,
       "location": "UTS Building 10 · Level 02 · Room 320",
       "tags": [
-        "Feminism",
-        "Race",
-        "Affect",
-        "CreativePractice",
-        "Activism"
+        "Storytelling",
+        "AustralianFilm",
+        "Literature",
+        "Neurodivergence",
+        "ChildrensMedia"
       ],
       "id": 26
     },
@@ -953,11 +968,12 @@
       "ap": 23,
       "location": "UTS Building 10 · Level 02 · Room 330",
       "tags": [
-        "Data",
-        "Queer",
-        "Feminism",
-        "Climate",
-        "Labour"
+        "Girlhood",
+        "Femininities",
+        "Danmei",
+        "China",
+        "Celebrity",
+        "Feminism"
       ],
       "id": 27
     },
@@ -1000,11 +1016,11 @@
       "ap": 25,
       "location": "UTS Building 10 · Level 02 · Room 450",
       "tags": [
-        "Queer",
-        "Feminism",
-        "Labour",
-        "Affect",
-        "Activism"
+        "SexualViolence",
+        "Trans",
+        "Youth",
+        "Advocacy",
+        "Representation"
       ],
       "id": 28
     },
@@ -1047,11 +1063,11 @@
       "ap": 26,
       "location": "UTS Building 11 · Level 00 · Room 405",
       "tags": [
-        "AI",
-        "Climate",
-        "Labour",
+        "Pedagogy",
         "University",
-        "CreativePractice"
+        "Platforms",
+        "InternationalStudents",
+        "Filipino"
       ],
       "id": 29
     },
@@ -1059,11 +1075,11 @@
       "day": 8,
       "start": "15:05",
       "end": "16:20",
-      "title": "Plenary CULTURES OF RESISTANCE",
+      "title": "Plenary 1: Cultures of Resistance — Palestine Now",
       "room": "CB11.00.405",
       "kind": "Plenary",
       "page": 11,
-      "details": "Cultural Studies Association of Australasia Conference\n\n\n\n\nPlenary sessions\nPlenary 1: Cultures of Resistance: Palestine Now\n3:05pm-4:20pm | TUE DEC 8 | CB11.00.405\nFeaturing: Randa Abdel-Fattah, Lana Tatour, Jamal Nabulsi, Jordana Silverstein\nChair: Andrew Brooks\nOrganised by the UNSW Media Futures Hub\n\nThis plenary responds to Israel’s campaign of genocide and ethnic cleansing in Gaza and the West Bank and\nits reverberations around the world. It takes the war on Palestine as one that unfolds on many fronts: a\ncampaign of military violence that has spread from historic Palestine to target Lebanon and Iran; a settler\ncolonial occupation with roots that stretch back more than a century; a regime of racialisation; a battle over\ncommon sense. It also unfolds as a global project of silencing Israel’s critics that plays out in streets,\nnewsrooms, parliamentary chambers, royal commission hearings, cultural organisations, and university\ncampuses across the world. The global repression of Palestinian solidarity movements takes place alongside a\ncampaign of destruction in historic Palestine that takes aim not only at life—the loss of which is beyond\nenumeration—but at social and cultural life as well: universities, schools, housing, agricultural areas, sacred\nsites, essential infrastructure. This plenary sets out to grapple with the enormity of the genocidal violence that\nwe are bearing witness to, which troubles existing political and theoretical vocabularies and demands we find\nnew ways to practice solidarity. The session pays attention to Palestinian cultures of resistance and asks how\nthese can be cultivated in the struggle for liberation. Randa Abdel-Fattah, Lana Tatour, and Jamal Nabulsi will\nconsider the intersections between settler colonialism, liberalism and fascism; anti-Palestinian racism; archives\nof Arab Muslim activism; and the role of Palestinian community media in creating communities of resistance.\n\nMedia Futures Hub is a collection of scholars at UNSW researching media, culture, and emerging\ntechnologies. The hub explores the intersections between race and technology, community media, the political\nimplications of data-driven systems and new technologies. The Media Futures Hub aims not only to analyse\nthe world around us, but to help build more just futures.\n\nDr Jamal Nabulsi is a diaspora Palestinian writer, researcher, and organiser. His debut monograph Affective\nResistance: Feeling Indigenous Sovereignty in Palestinian Hip-Hop and Graffiti will be released in Spring\n2027 with the University of California Press. He has published his research in academic journals such as\nAntipode, Human Geography, Journal of Palestine Studies, and Review of International Studies; in edited\nvolumes such as the forthcoming Detours: A Decolonial Guide to Palestine (Duke University Press); and has\nprovided expert commentaries in outlets such as Al-Shabaka and The New Arab. He has received national and\ninternational research awards, including two from the British International Studies Association and one from\nthe Institute of Australian Geographers. He regularly speaks publicly on his work, in both academic and activist\nforums.\n\nDr Randa Abdel-Fattah is a Future Fellow in the Department of Sociology. Her research areas cover\nIslamophobia, race, Palestine, the war on terror, youth identities and social movement activism. Dr Abdel-\nFattah is also a former litigation lawyer, and the multi-award-winning author of 15 books published in over 20\ncountries and translated into over 15 languages. Her most recent book, Discipline (UQP), won the Victorian\nPremier’s Literary Award’s People’s Choice award and was short-listed for the 2026 Miles Franklin Award.",
+      "details": "",
       "id": 30,
       "location": "UTS Building 11 · Level 00 · Room 405",
       "people": [
@@ -1084,6 +1100,17 @@
         "Palestine",
         "Resistance",
         "Solidarity"
+      ],
+      "talk": "",
+      "about": [
+        "This plenary responds to Israel’s campaign of genocide and ethnic cleansing in Gaza and the West Bank and its reverberations around the world. It takes the war on Palestine as one that unfolds on many fronts: a campaign of military violence that has spread from historic Palestine to target Lebanon and Iran; a settler colonial occupation with roots that stretch back more than a century; a regime of racialisation; a battle over common sense. It also unfolds as a global project of silencing Israel’s critics that plays out in streets, newsrooms, parliamentary chambers, royal commission hearings, cultural organisations, and university campuses across the world. The global repression of Palestinian solidarity movements takes place alongside a campaign of destruction in historic Palestine that takes aim not only at life—the loss of which is beyond enumeration—but at social and cultural life as well: universities, schools, housing, agricultural areas, sacred sites, essential infrastructure. This plenary sets out to grapple with the enormity of the genocidal violence that we are bearing witness to, which troubles existing political and theoretical vocabularies and demands we find new ways to practice solidarity. The session pays attention to Palestinian cultures of resistance and asks how these can be cultivated in the struggle for liberation. Randa Abdel-Fattah, Lana Tatour, and Jamal Nabulsi will consider the intersections between settler colonialism, liberalism and fascism; anti-Palestinian racism; archives of Arab Muslim activism; and the role of Palestinian community media in creating communities of resistance."
+      ],
+      "bio": [
+        "Dr Jamal Nabulsi — Diaspora Palestinian writer, researcher, and organiser; debut monograph Affective Resistance: Feeling Indigenous Sovereignty in Palestinian Hip-Hop and Graffiti (University of California Press, 2027).",
+        "Dr Randa Abdel-Fattah — Future Fellow in the Department of Sociology; research on Islamophobia, race, Palestine, the war on terror, youth identities and social movement activism; author of 15 books.",
+        "Dr Lana Tatour — Senior Lecturer in Global Development, UNSW; scholar of settler colonialism, indigeneity, race, and citizenship, with a focus on Palestine.",
+        "Dr Jordana Silverstein — ARC Future Fellow, University of Melbourne; historian; co-creator and host of the ‘Being Stateless’ podcast.",
+        "Dr Andrew Brooks (Chair) — Senior Lecturer, School of Arts & Media, UNSW; co-director of the UNSW Media Futures Hub."
       ]
     },
     {
@@ -1106,11 +1133,11 @@
       "day": 8,
       "start": "16:35",
       "end": "17:50",
-      "title": "Plenary CRITICAL SUICIDE STUDIES",
+      "title": "Plenary 2: Critical Suicide Studies in Cultural Studies and Beyond",
       "room": "CB11.00.405",
       "kind": "Plenary",
       "page": 13,
-      "details": "Cultural Studies Association of Australasia Conference\n\n\n\n\nPlenary sessions\nPlenary 2: Critical Suicide Studies in Cultural Studies and Beyond\n4:35pm-5:50pm | TUE DEC 8 | CB11.00.405\nFeaturing: Katrina Jaworski, Rob Cover, Saartje Tack, Caroline Lenette, and Harriet Townsend\nOrganised and chaired by Katrina Jaworski\n\nCelebrating 10 years in 2026, critical suicide studies represents a departure point from its predecessor,\nsuicidology, or the scientific study of suicide and suicide prevention. Critical suicide studies considers the\nscientific framework of research too narrow. Furthermore, it argues against universalising assumptions and\napplications of ideas about suicide, which often centre on Western notions of psychopathology, and individualist\naccounts of suicidal agency and subjectivity. Instead, critical suicide studies advocates for researching suicide and\nsuicide prevention from a contextual, historical, subjective, political, philosophical, cultural, social, media and\nlinguistic perspectives. In this plenary panel, five scholars present reflections on what it means for them to be\nsituated and/or contribute to critical suicide studies through their own research. Given the composition of the\npanel, our aim is to showcase not only the contribution of cultural studies to the development of critical suicide\nstudies, but also how this field depends on scholarly and disciplinary heterogeneity to flourish and continue to\ndevelop in years to come.\n\nPanellists:\nAssociate Professor Katrina Jaworski is an Associate Professor in Cultural Studies at Adelaide University,\nAustralia. Her research focuses on the agency of suicide, with attention to gender, sexuality, relational ethics and\npoetry. Sometimes she also works on Rwandan genocide, the philosophy of dying bodies, trauma and the cultural\npolitics of thinking. Alongside numerous articles, to date she has sole-authored The Gender of Suicide (Routledge,\n2016) and co-edited Women Supervising and Writing Doctoral Dissertations (Lexington, 2015), Rethinking\nMadness: Interdisciplinary and Multicultural Reflections (Brill, 2020) and Reframing Suicide: The Development of\nCritical Suicide Studies (Routledge, 2024). She has book chapters in The Oxford Handbook of the Philosophy of\nSuicide (Oxford University Press) and The Bloomsbury Handbook of Language and Death (Bloomsbury). Co-\nauthored with Nikki Sullivan, Abraham Weil and Kelly Sharron A Critical Introduction to Queer Theory, 2nd edition\nwill be published in 2027 (University of Edinburgh Press).\nAdelaide University, Australia\n\nProfessor Rob Cover is Professor of Digital Communication and Director of the RMIT Digital Ethnography\nResearch Centre. He leads several projects on digital harms, and on gender/sexuality in screen culture. He is the\nauthor or co-author of twelve books, including Queer Youth Suicide, Culture and Identity: Unliveable Lives (2016);\nIdentity in the COVID-19 Years: Communication, Crisis, and Ethics (2024) and Australian Queer Screens (2025).\n\nAssistant Professor Saartje Tack is an Assistant Professor in the Sociology department at Vrije Universiteit\nAmsterdam, where she is also the program coordinator of the Research Master Social Sciences for a Digital\nSociety. She is the author of The Impossible Subject of Suicide: Challenging Suicide Prevention (Routledge,\n2026) and co-author of the Dutch language book Goede zorg aan vrouwen met migratieachtergrond: Dilemma’s\nrondom vrijheidsinperking, gender en cultuur [Caring well for women with migration backgrounds: dilemmas\naround restriction of freedom, gender, and culture] (Uitgeverij SWP, 2025). Saartje’s work is situated within\nfeminist and queer theories of embodiment and engages with questions of agency, subjectivity, and identity, which\nshe explores in relation to topics such as suicide, gender and healthcare, and LGBTQI+ inclusion in tertiary\neducation.",
+      "details": "",
       "id": 32,
       "location": "UTS Building 11 · Level 00 · Room 405",
       "people": [
@@ -1130,6 +1157,17 @@
       "tags": [
         "CriticalSuicideStudies",
         "CulturalStudies"
+      ],
+      "talk": "",
+      "about": [
+        "Celebrating 10 years in 2026, critical suicide studies represents a departure point from its predecessor, suicidology, or the scientific study of suicide and suicide prevention. Critical suicide studies considers the scientific framework of research too narrow. Furthermore, it argues against universalising assumptions and applications of ideas about suicide, which often centre on Western notions of psychopathology, and individualist accounts of suicidal agency and subjectivity. Instead, critical suicide studies advocates for researching suicide and suicide prevention from a contextual, historical, subjective, political, philosophical, cultural, social, media and linguistic perspectives. In this plenary panel, five scholars present reflections on what it means for them to be situated and/or contribute to critical suicide studies through their own research. Given the composition of the panel, our aim is to showcase not only the contribution of cultural studies to the development of critical suicide studies, but also how this field depends on scholarly and disciplinary heterogeneity to flourish and continue to develop in years to come."
+      ],
+      "bio": [
+        "Associate Professor Katrina Jaworski — Cultural Studies, Adelaide University; research on the agency of suicide, gender, sexuality, relational ethics and poetry.",
+        "Professor Rob Cover — Professor of Digital Communication and Director of the RMIT Digital Ethnography Research Centre.",
+        "Assistant Professor Saartje Tack — Sociology, Vrije Universiteit Amsterdam; author of The Impossible Subject of Suicide (Routledge, 2026).",
+        "Professor Caroline Lenette — Professor of Anti-Colonial Research, UNSW Sydney; refugee studies and arts-based research.",
+        "Dr Harriet Townsend — Sociologist working at the intersection of critical suicide studies and gender studies."
       ]
     },
     {
@@ -1194,11 +1232,12 @@
       "ap": 28,
       "location": "UTS Building 10 · Level 07 · Room 101",
       "tags": [
-        "Feminism",
-        "Labour",
-        "Affect",
-        "Methods",
-        "Australia"
+        "Visibility",
+        "Homelessness",
+        "RuralChina",
+        "Mothers",
+        "HongKong",
+        "Religion"
       ],
       "id": 34
     },
@@ -1240,11 +1279,11 @@
       "ap": 30,
       "location": "UTS Building 10 · Level 07 · Room 102",
       "tags": [
-        "AI",
-        "Feminism",
-        "Race",
-        "Labour",
-        "Affect"
+        "Migration",
+        "PlatformLabour",
+        "Cinema",
+        "ChineseFiction",
+        "Mothers"
       ],
       "id": 35
     },
@@ -1293,11 +1332,12 @@
       "ap": 31,
       "location": "UTS Building 10 · Level 07 · Room 104",
       "tags": [
-        "Data",
-        "Race",
-        "Climate",
-        "Labour",
-        "CreativePractice"
+        "StatePower",
+        "Law",
+        "Racism",
+        "Prisons",
+        "Housing",
+        "NorthernTerritory"
       ],
       "id": 36
     },
@@ -1346,11 +1386,12 @@
       "ap": 33,
       "location": "UTS Building 10 · Level 07 · Room 105",
       "tags": [
-        "Feminism",
-        "Climate",
-        "Labour",
-        "Affect",
-        "University"
+        "Heritage",
+        "Care",
+        "Museums",
+        "Photography",
+        "SouthAsianDiaspora",
+        "FeminisedLabour"
       ],
       "id": 37
     },
@@ -1386,11 +1427,11 @@
       "ap": 34,
       "location": "UTS Building 10 · Level 02 · Room 320",
       "tags": [
-        "Feminism",
+        "Carcerality",
+        "Captivity",
         "Race",
-        "Climate",
-        "Affect",
-        "CreativePractice"
+        "Community",
+        "Australia"
       ],
       "id": 38
     },
@@ -1433,11 +1474,12 @@
       "ap": 35,
       "location": "UTS Building 10 · Level 02 · Room 330",
       "tags": [
-        "AI",
-        "Data",
-        "Feminism",
-        "Race",
-        "Climate"
+        "GenerativeAI",
+        "CreativeWork",
+        "AICompanions",
+        "TikTok",
+        "SaudiArabia",
+        "Platforms"
       ],
       "id": 39
     },
@@ -1480,11 +1522,12 @@
       "ap": 37,
       "location": "UTS Building 10 · Level 02 · Room 450",
       "tags": [
-        "Feminism",
-        "Race",
+        "Disasters",
+        "Bushfires",
+        "Volunteers",
+        "Animals",
         "Climate",
-        "Labour",
-        "Activism"
+        "MoreThanHuman"
       ],
       "id": 40
     },
@@ -1508,11 +1551,11 @@
       "day": 9,
       "start": "11:00",
       "end": "12:00",
-      "title": "Keynote GIANG NGUYEN-THU",
+      "title": "Keynote: Giang Nguyen-Thu",
       "room": "CB11.00.405",
       "kind": "Keynote",
       "page": 8,
-      "details": "Dr. Giang Nguyen-Thu\n\nChaired by Professor Anna Cristina Pertierra\n\nMaking life platform ready: Grounding digital research in the mess of everyday\nlife                                                                                              11:00-12:00 | WED DEC 9\nDr Giang Nguyen-Thu’s keynote speech challenges a familiar myth of platform capitalism: that\nplatforms expand because they are technologically and economically inevitable. Instead, she                     CB11.00.405\nasks what kinds of broken worlds and everyday practices of care must already exist for\nplatforms to appear useful. Drawing on a decade of ethnographic research, the talk explores\nhow Vietnam’s post-pandemic boom in digital commerce emerged from a wider food safety\ncrisis and the growing demands of women’s care labour. It will show how Vietnamese\nwomen became key infrastructuring subjects of this transformation, turning everyday\npractices of trust, provision, and domestic management into the conditions that allowed e-\ncommerce to flourish. In doing so, her talk moves beyond platform-centric accounts to\nforeground the social reproduction and everyday crises that make platformisation possible.\n\nDr Giang Nguyen-Thu is a Senior Lecturer and a DECRA Research Fellow at the School\nof Communication and Arts, University of Queensland. She is affiliated with the Centre for\nDigital Cultures and Societies, UQ. Dr Nguyen-Thu is currently working on her DECRA\nproject \"Too quick or too slow: Digital temporalities in networked Vietnam\" (2024-2027). For\nthis project, she explores the multiple, tangled, and contesting temporalities, or the lived\nexperiences of time, on the ground of digital development in Vietnam. Dr Nguyen-Thu's\ninterest in the cultural politics of digital time-making stems from her lasting curiosity about\nthe interplay between media and the rapid process of economic development in Vietnam\nafter the Reform (Đổi Mới) in 1986. Her monograph, the first scholarly book about\ncontemporary Vietnamese media in the English language, Television in Post-Reform Vietnam:\nNation, Media, Market (Routledge 2019), explores how the advent of popular television\nreshapes the sense of national belonging in Vietnam.",
+      "details": "",
       "id": 42,
       "location": "UTS Building 11 · Level 00 · Room 405",
       "people": [
@@ -1529,6 +1572,13 @@
         "PlatformCapitalism",
         "Vietnam",
         "CareLabour"
+      ],
+      "talk": "Making life platform ready: Grounding digital research in the mess of everyday life",
+      "about": [
+        "Dr Giang Nguyen-Thu’s keynote speech challenges a familiar myth of platform capitalism: that platforms expand because they are technologically and economically inevitable. Instead, she asks what kinds of broken worlds and everyday practices of care must already exist for platforms to appear useful. Drawing on a decade of ethnographic research, the talk explores how Vietnam’s post-pandemic boom in digital commerce emerged from a wider food safety crisis and the growing demands of women’s care labour. It will show how Vietnamese women became key infrastructuring subjects of this transformation, turning everyday practices of trust, provision, and domestic management into the conditions that allowed e-commerce to flourish. In doing so, her talk moves beyond platform-centric accounts to foreground the social reproduction and everyday crises that make platformisation possible."
+      ],
+      "bio": [
+        "Dr Giang Nguyen-Thu is a Senior Lecturer and a DECRA Research Fellow at the School of Communication and Arts, University of Queensland. She is affiliated with the Centre for Digital Cultures and Societies, UQ. Dr Nguyen-Thu is currently working on her DECRA project “Too quick or too slow: Digital temporalities in networked Vietnam” (2024–2027). For this project, she explores the multiple, tangled, and contesting temporalities, or the lived experiences of time, on the ground of digital development in Vietnam. Her monograph, the first scholarly book about contemporary Vietnamese media in the English language, Television in Post-Reform Vietnam: Nation, Media, Market (Routledge 2019), explores how the advent of popular television reshapes the sense of national belonging in Vietnam."
       ]
     },
     {
@@ -1600,11 +1650,12 @@
       "ap": 39,
       "location": "UTS Building 10 · Level 07 · Room 101",
       "tags": [
-        "AI",
-        "Queer",
-        "Labour",
-        "Affect",
-        "University"
+        "Exhaustion",
+        "Burnout",
+        "BrainInjury",
+        "Plagiarism",
+        "Lacan",
+        "IntellectualWork"
       ],
       "id": 44
     },
@@ -1647,11 +1698,12 @@
       "ap": 41,
       "location": "UTS Building 10 · Level 07 · Room 102",
       "tags": [
-        "Data",
-        "Feminism",
-        "Race",
-        "Climate",
-        "Labour"
+        "CreativeWriting",
+        "Poetics",
+        "Korean",
+        "Maroonage",
+        "DeepTime",
+        "Australia"
       ],
       "id": 45
     },
@@ -1707,11 +1759,12 @@
       "ap": 42,
       "location": "UTS Building 10 · Level 07 · Room 104",
       "tags": [
-        "AI",
-        "Queer",
-        "Feminism",
+        "StuartHall",
         "Race",
-        "Labour"
+        "Diaspora",
+        "Media",
+        "Trans",
+        "Fascism"
       ],
       "id": 46
     },
@@ -1754,11 +1807,12 @@
       "ap": 44,
       "location": "UTS Building 10 · Level 07 · Room 105",
       "tags": [
-        "Data",
-        "Feminism",
-        "Race",
         "Climate",
-        "Labour"
+        "Screenwriting",
+        "SciFi",
+        "Surveillance",
+        "HongKong",
+        "Robots"
       ],
       "id": 47
     },
@@ -1801,11 +1855,11 @@
       "ap": 46,
       "location": "UTS Building 10 · Level 02 · Room 320",
       "tags": [
-        "Climate",
-        "Labour",
-        "Affect",
-        "University",
-        "CreativePractice"
+        "Games",
+        "Worldbuilding",
+        "CulturalPolicy",
+        "CreativeCity",
+        "Scale"
       ],
       "id": 48
     },
@@ -1848,11 +1902,12 @@
       "ap": 48,
       "location": "UTS Building 10 · Level 02 · Room 330",
       "tags": [
-        "Data",
-        "Queer",
-        "Feminism",
-        "Race",
-        "Climate"
+        "LGBTActivism",
+        "IndoPacific",
+        "Migration",
+        "Labour",
+        "StudyAbroad",
+        "Inequality"
       ],
       "id": 49
     },
@@ -1895,11 +1950,12 @@
       "ap": 50,
       "location": "UTS Building 10 · Level 02 · Room 450",
       "tags": [
-        "Data",
-        "Race",
-        "Climate",
-        "Labour",
-        "CreativePractice"
+        "DigitalArchives",
+        "Indigenous",
+        "VisualMethods",
+        "Philippines",
+        "Class",
+        "Platforms"
       ],
       "id": 50
     },
@@ -1942,11 +1998,12 @@
       "ap": 52,
       "location": "UTS Building 11 · Level 00 · Room 405",
       "tags": [
-        "AI",
-        "Feminism",
-        "Race",
-        "Labour",
-        "Affect"
+        "Protest",
+        "AIImages",
+        "Memes",
+        "Iran",
+        "Journalism",
+        "FeministMethods"
       ],
       "id": 51
     },
@@ -2012,11 +2069,12 @@
       "ap": 53,
       "location": "UTS Building 10 · Level 07 · Room 101",
       "tags": [
-        "Feminism",
-        "Labour",
-        "Affect",
-        "University",
-        "Activism"
+        "Politics",
+        "Philippines",
+        "RightWing",
+        "Comedy",
+        "China",
+        "Nationalism"
       ],
       "id": 53
     },
@@ -2065,11 +2123,11 @@
       "ap": 55,
       "location": "UTS Building 10 · Level 07 · Room 102",
       "tags": [
-        "AI",
-        "Data",
-        "Climate",
-        "Labour",
-        "Activism"
+        "Logistics",
+        "AgenticAI",
+        "Storage",
+        "War",
+        "Labour"
       ],
       "id": 54
     },
@@ -2125,11 +2183,12 @@
       "ap": 57,
       "location": "UTS Building 10 · Level 07 · Room 104",
       "tags": [
-        "Data",
-        "Feminism",
-        "Race",
-        "Labour",
-        "University"
+        "Dalit",
+        "Caste",
+        "SouthAsianDiaspora",
+        "Activism",
+        "Art",
+        "LawReform"
       ],
       "id": 55
     },
@@ -2179,10 +2238,11 @@
       "ap": 60,
       "location": "UTS Building 10 · Level 07 · Room 105",
       "tags": [
-        "AI",
-        "Queer",
-        "Feminism",
-        "Climate",
+        "CommunityRadio",
+        "ShortDrama",
+        "China",
+        "QueerMedia",
+        "AIRobots",
         "Labour"
       ],
       "id": 56
@@ -2233,11 +2293,12 @@
       "ap": 62,
       "location": "UTS Building 10 · Level 02 · Room 320",
       "tags": [
-        "AI",
-        "Data",
-        "Climate",
-        "Labour",
-        "CreativePractice"
+        "PopularMusic",
+        "TeresaTeng",
+        "ColdWar",
+        "Dance",
+        "Streaming",
+        "CulturalDiplomacy"
       ],
       "id": 57
     },
@@ -2280,11 +2341,11 @@
       "ap": 64,
       "location": "UTS Building 10 · Level 02 · Room 450",
       "tags": [
-        "Labour",
-        "Affect",
-        "University",
-        "Methods",
-        "Australia"
+        "CulturalStudies",
+        "Podcasting",
+        "Optimism",
+        "HumanitiesCommunication",
+        "SocialMedia"
       ],
       "id": 58
     },
@@ -2320,11 +2381,11 @@
       "ap": 66,
       "location": "UTS Building 11 · Level 00 · Room 405",
       "tags": [
-        "Climate",
-        "Affect",
-        "CreativePractice",
-        "Methods",
-        "Australia"
+        "Food",
+        "Mukbang",
+        "Waste",
+        "Sustainability",
+        "Care"
       ],
       "id": 59
     },
@@ -2332,11 +2393,11 @@
       "day": 9,
       "start": "16:05",
       "end": "17:30",
-      "title": "Plenary IN HONOUR OF GRAEME TURNER",
+      "title": "Plenary 3: In Honour of Graeme Turner — Critical Legacies",
       "room": "CB11.00.405",
       "kind": "Plenary",
       "page": 15,
-      "details": "Cultural Studies Association of Australasia Conference\n\n\n\n\nPlenary sessions\nEmeritus Professor Tony Bennett (Western Sydney University). Cultural Warrior 1: Graeme Turner,\nCultural Studies, and the Public Good.\nProfessor Emerita Meaghan Morris (University of Sydney). Cultural Warrior 2: Graeme Turner, Public\nService and Academic Diplomacy.\nDr Ben Eltham (Monash University). “The point is to change it”: Turner as scholar-activist.\nProfessor Fiona Nicoll (University of Alberta). \"Write a *ing book about it!\": GT and the enduring power of\nthe academic monograph.\n\nCo-chaired by Professor Anna Cristina Pertierra (UTS) and Associate Professor Anthea Taylor (University of\nSydney).\n\nProfessor Tony Bennett, FAHA FAcSS, appointed to an Emeritus Professorship in 2020, joined Western\nSydney University as Research Professor in Social and Cultural Theory at the Institute for Culture and Society\nin 2009. He was the Institute’s founding Research Director. His previous positions included a period as\nProfessor of Sociology at the Open University where he was also a Director of the ESRC Centre for Research\non Socio-cultural Change, and as Professor of Cultural Studies at Griffith University where he was also Dean\nof Humanities and Director of the ARC Key Centre for Cultural and Media Policy.\n\nProfessor Meaghan Morris is a figure of world stature in the field of Cultural Studies. She was Chair of the\nInter-Asia Cultural Studies Society (2012 - 2016) and past Chair of the international Association for Cultural\nStudies (ACS), 2004-08. A Fellow of the Australian Academy of the Humanities, the Hong Kong Academy of\nthe Humanities, and a former ARC Senior Fellow, from 2000-2012 she was founding Chair Professor of\nCultural Studies at Lingnan University, Hong Kong.\n\nDr Ben Eltham is a writer, journalist and union campaigner. He studied at the Institute for Culture and Society\nbefore moving to Monash University's School of Media, Film and Journalism, where he lectures in cultural\npolicy. Ben writes and broadcasts regularly for Crikey, 3RRR, Meanjin and various blogs and podcasts. He is\nan associate of the Centre for Future Work, the President of the Monash branch of the National Tertiary\nEducation Union, and a member of the national freelancers committee of the Media, Entertainment and Arts\nAlliance.\n\nProfessor Fiona Nicoll is Professor in the Faculty of Arts, Department of Political Science at the University\nof Alberta. Fiona's greatest strength as a researcher is creating interdisciplinary conversations about some of\nthe most challenging political issues of our time, from genocide and reconciliation to gambling policy and the\nchallenges facing the neoliberal university. Fiona is the founding editor of the international journal Critical\nGambling Studies and is active in a range of knowledge mobilization projects, including catalogue essays,\nexhibition curation, media production (including websites and film), and the development of a micro-credential\ncourse on Gambling and Gaming.",
+      "details": "",
       "id": 60,
       "location": "UTS Building 11 · Level 00 · Room 405",
       "people": [
@@ -2353,6 +2414,17 @@
         "GraemeTurner",
         "CulturalStudies",
         "PublicHumanities"
+      ],
+      "talk": "",
+      "about": [
+        "Among the generation of scholars responsible for the formation and development of cultural studies in Australia, no one has had a bigger impact or more sustained influence than Graeme Turner. For more than four decades, Graeme pioneered a distinctive intellectual project of cultural studies with an Australian focus, but with international reach, securing the discipline’s position in the Australian academy. Graeme took seriously the cultural significance of media, television, popular culture and everyday life as contributors of national culture. Across more than thirty books and a significant body of articles, chapters and public commentary pieces, he helped develop the voice and purpose of cultural studies in both Australian and international debates. He also fostered generations of cultural studies researchers, and engaged extensively with cultural and higher education policy, becoming one of Australia’s leading public advocates for the humanities.",
+        "Taking his many contributions and perspectives as a point of departure, this plenary brings together scholars who have worked with Graeme, and those whose work responds to and builds upon his, to reflect on the continuing relevance of Graeme’s ideas and legacies for contemporary critical and cultural studies."
+      ],
+      "bio": [
+        "Emeritus Professor Tony Bennett (Western Sydney University) — Cultural Warrior 1: Graeme Turner, Cultural Studies, and the Public Good.",
+        "Professor Emerita Meaghan Morris (University of Sydney) — Cultural Warrior 2: Graeme Turner, Public Service and Academic Diplomacy.",
+        "Dr Ben Eltham (Monash University) — “The point is to change it”: Turner as scholar-activist.",
+        "Professor Fiona Nicoll (University of Alberta) — “Write a *ing book about it!”: GT and the enduring power of the academic monograph."
       ]
     },
     {
@@ -2423,10 +2495,11 @@
       "location": "UTS Building 10 · Level 07 · Room 101",
       "tags": [
         "Data",
-        "Feminism",
-        "Race",
-        "Climate",
-        "Labour"
+        "Voice",
+        "Listening",
+        "Housing",
+        "Mapping",
+        "DOGE"
       ],
       "id": 62
     },
@@ -2469,11 +2542,12 @@
       "ap": 69,
       "location": "UTS Building 10 · Level 07 · Room 102",
       "tags": [
-        "Data",
-        "Feminism",
-        "Climate",
-        "Labour",
-        "Affect"
+        "Fandom",
+        "Fukushima",
+        "Water",
+        "Yokai",
+        "Japan",
+        "Polycrisis"
       ],
       "id": 63
     },
@@ -2529,11 +2603,12 @@
       "ap": 70,
       "location": "UTS Building 10 · Level 07 · Room 104",
       "tags": [
-        "AI",
-        "Queer",
-        "Climate",
-        "Labour",
-        "Affect"
+        "QueerChina",
+        "LGBTQ",
+        "Bisexuality",
+        "Censorship",
+        "DigitalSafety",
+        "Platforms"
       ],
       "id": 64
     },
@@ -2583,11 +2658,12 @@
       "ap": 72,
       "location": "UTS Building 10 · Level 07 · Room 105",
       "tags": [
-        "AI",
-        "Feminism",
-        "Labour",
-        "Affect",
-        "Activism"
+        "DigitalIntimacy",
+        "Xiaohongshu",
+        "RedNote",
+        "Romance",
+        "ShortVideo",
+        "China"
       ],
       "id": 65
     },
@@ -2630,10 +2706,11 @@
       "location": "UTS Building 10 · Level 02 · Room 320",
       "tags": [
         "Climate",
-        "Labour",
-        "Affect",
-        "CreativePractice",
-        "Methods"
+        "Flowers",
+        "ScreenMedia",
+        "Horror",
+        "Infrastructure",
+        "Journalism"
       ],
       "id": 66
     },
@@ -2683,11 +2760,12 @@
       "ap": 76,
       "location": "UTS Building 10 · Level 02 · Room 330",
       "tags": [
-        "AI",
-        "Feminism",
-        "Labour",
-        "Affect",
-        "Activism"
+        "Antifeminism",
+        "DigitalHousewife",
+        "Instagram",
+        "VTubers",
+        "Livestreaming",
+        "Labour"
       ],
       "id": 67
     },
@@ -2730,11 +2808,11 @@
       "ap": 78,
       "location": "UTS Building 10 · Level 02 · Room 450",
       "tags": [
-        "Queer",
-        "Feminism",
-        "Race",
-        "Labour",
-        "Affect"
+        "SlowMethods",
+        "ResearchMethods",
+        "Embodiment",
+        "Care",
+        "Academia"
       ],
       "id": 68
     },
@@ -2777,11 +2855,12 @@
       "ap": 80,
       "location": "UTS Building 11 · Level 00 · Room 405",
       "tags": [
+        "SettlerColonialism",
+        "Genocide",
         "Race",
-        "Labour",
-        "Methods",
-        "Australia",
-        "Crisis"
+        "Nation",
+        "Biopolitics",
+        "Refugees"
       ],
       "id": 69
     },
@@ -2805,11 +2884,11 @@
       "day": 10,
       "start": "11:00",
       "end": "12:00",
-      "title": "Keynote KIRSTEN THORPE",
+      "title": "Keynote: Kirsten Thorpe, with Ashton Walden",
       "room": "CB11.00.405",
       "kind": "Keynote",
       "page": 9,
-      "details": "Cultural Studies Association of Australasia Conference\n\n\n\n\nkeynotes\nProfessor Kirsten Thorpe FAHA, with Ashton Walden.\nChaired by Associate Professor Zoë Sadokierski\n\nLiving Indigenous Archives on Country: Grounding Care and Relationality in\nPractice\n\nIn 1989, Aboriginal scholar Henrietta Fourmile wrote that “the key to our historical and            11:00-12:00 | THU DEC 10\ncultural resources and therefore to our cultural and historical identities is firmly clasped in a                 CB11.00.405\nwhite hand” (Fourmile, 1989, p.7). More than three decades later, First Nations people\ncontinue to advocate for greater control over the records, data, and knowledge that\nconcern us. As the Indigenous Data Sovereignty movement demonstrates, Aboriginal and\nTorres Strait Islander peoples are advancing new models of stewardship and governance\nfor data, information, and records. These community-controlled approaches challenge\nextractive knowledge practices and create pathways for Indigenous knowledges to\nsupport present and future aspirations. Libraries, archives, and museums, however, remain\ninstitutions whose colonial foundations continue to shape our national collective memory.\n\nThe contested nature of the archive is well established, prompting renewed attention on\nquestions of power, sovereignty, and Indigenous self-determination in archival contexts.\nThe Indigenous Archives Collective’s Position Statement on the Right of Reply to\nIndigenous Knowledges and Information Held in Archives (Indigenous Archives Collective,\n2021) affirms the right of Indigenous peoples to enhance, correct, update, critique, or\nwithdraw Indigenous knowledge in collections. This ensures that archives remain\naccountable to the peoples whose lives, knowledges and futures they represent. The Right\nof Reply proposes a participatory model that repositions Indigenous peoples as active\nrespondents to the record rather than its subjects. It enables ongoing relationships of\naccountability, care, and reciprocity between communities and archives.\nThis keynote presents a Living Indigenous Archives methodology (Thorpe, 2025) for engaging meaningfully and responsibly with\narchives. The methodology is grounded in care, reciprocal relationships, counter-storytelling, and archival environments that uphold\nIndigenous cultural authority and wellbeing. Drawing on In Living Memory (2006) as a case study, the keynote explores how\ncommunity engagement with photographs from the NSW Aborigines Welfare Board (1919–1966) returned love to Ancestors and\nrestored dignity to those captured in these records. Twenty years on, the principles established through this work continue to shape\nthe methodology. The session closes with Kirsten in conversation with Ashton Walden (Gamilaroi), Aboriginal Affairs NSW, reflecting\non what this approach looks like in practice and what is needed to sustain it.\n\nKirsten Thorpe (Worimi, Port Stephens) is Professor at the Jumbunna Institute for Indigenous Education and Research at the\nUniversity of Technology Sydney, where she leads the Indigenous Archives and Data Stewardship Hub, advocating for Indigenous\nrights in archives and data. Kirsten’s scholarship and advocacy in Indigenous archives and digital cultural heritage have influenced\npractice across Australia and internationally. Her work advances decolonising practices in the library and archive fields, and across\nthe broader GLAM (Galleries, Libraries, Archives and Museums) sector. She advocates for the ‘right of reply’ to records, and for\ncapacity building and support for the development of Living Indigenous Archives on Country. Her recent book, Living Indigenous\nArchives (Routledge, 2025), part of the Routledge Studies in Archives series and brings together the theoretical and practical\nfoundations of this agenda. In 2026, Kirsten was elected a Fellow of the Australian Academy of the Humanities (FAHA).\n\nAshton Walden is a Senior Project Officer, Digital Songlines, Aboriginal Affairs NSW. Ashton is a Gamilaroi Woman whose people\nare the custodians of the Pilliga Forest through parts of the Warrumbungles. Her familial connections are through the Ruttley,\nSutherland and Chatfield families. She lives and works on Wiradjuri Country in Central Western NSW. Ashton’s passion for history,\narchives, storytelling and genealogical work has led her to work with the historic archives that document the effects of colonisation\non her people. The Digital Songlines project aims to improve access to historic Government records, giving Community the\nopportunity to recontextualise colonial narratives with their lived experiences.",
+      "details": "",
       "id": 71,
       "location": "UTS Building 11 · Level 00 · Room 405",
       "people": [
@@ -2829,6 +2908,16 @@
       "tags": [
         "IndigenousArchives",
         "CulturalAuthority"
+      ],
+      "talk": "Living Indigenous Archives on Country: Grounding Care and Relationality in Practice",
+      "about": [
+        "In 1989, Aboriginal scholar Henrietta Fourmile wrote that “the key to our historical and cultural resources and therefore to our cultural and historical identities is firmly clasped in a white hand” (Fourmile, 1989, p.7). More than three decades later, First Nations people continue to advocate for greater control over the records, data, and knowledge that concern us. As the Indigenous Data Sovereignty movement demonstrates, Aboriginal and Torres Strait Islander peoples are advancing new models of stewardship and governance for data, information, and records. These community-controlled approaches challenge extractive knowledge practices and create pathways for Indigenous knowledges to support present and future aspirations. Libraries, archives, and museums, however, remain institutions whose colonial foundations continue to shape our national collective memory.",
+        "The contested nature of the archive is well established, prompting renewed attention on questions of power, sovereignty, and Indigenous self-determination in archival contexts. The Indigenous Archives Collective’s Position Statement on the Right of Reply to Indigenous Knowledges and Information Held in Archives (Indigenous Archives Collective, 2021) affirms the right of Indigenous peoples to enhance, correct, update, critique, or withdraw Indigenous knowledge in collections. This ensures that archives remain accountable to the peoples whose lives, knowledges and futures they represent. The Right of Reply proposes a participatory model that repositions Indigenous peoples as active respondents to the record rather than its subjects. It enables ongoing relationships of accountability, care, and reciprocity between communities and archives.",
+        "This keynote presents a Living Indigenous Archives methodology (Thorpe, 2025) for engaging meaningfully and responsibly with archives. The methodology is grounded in care, reciprocal relationships, counter-storytelling, and archival environments that uphold Indigenous cultural authority and wellbeing. Drawing on In Living Memory (2006) as a case study, the keynote explores how community engagement with photographs from the NSW Aborigines Welfare Board (1919–1966) returned love to Ancestors and restored dignity to those captured in these records. Twenty years on, the principles established through this work continue to shape the methodology. The session closes with Kirsten in conversation with Ashton Walden (Gamilaroi), Aboriginal Affairs NSW, reflecting on what this approach looks like in practice and what is needed to sustain it."
+      ],
+      "bio": [
+        "Kirsten Thorpe (Worimi, Port Stephens) is Professor at the Jumbunna Institute for Indigenous Education and Research at the University of Technology Sydney, where she leads the Indigenous Archives and Data Stewardship Hub, advocating for Indigenous rights in archives and data. Her recent book, Living Indigenous Archives (Routledge, 2025), brings together the theoretical and practical foundations of this agenda. In 2026, Kirsten was elected a Fellow of the Australian Academy of the Humanities (FAHA).",
+        "Ashton Walden is a Senior Project Officer, Digital Songlines, Aboriginal Affairs NSW. Ashton is a Gamilaroi Woman whose people are the custodians of the Pilliga Forest through parts of the Warrumbungles. The Digital Songlines project aims to improve access to historic Government records, giving Community the opportunity to recontextualise colonial narratives with their lived experiences."
       ]
     },
     {
@@ -2899,11 +2988,12 @@
       "ap": 81,
       "location": "UTS Building 10 · Level 07 · Room 101",
       "tags": [
-        "Data",
-        "Race",
-        "Climate",
-        "Labour",
-        "Affect"
+        "HongKong",
+        "MoreThanHuman",
+        "Sustainability",
+        "Waste",
+        "University",
+        "Urban"
       ],
       "id": 73
     },
@@ -2959,11 +3049,12 @@
       "ap": 84,
       "location": "UTS Building 10 · Level 07 · Room 102",
       "tags": [
+        "University",
+        "DEI",
+        "Coloniality",
         "AI",
-        "Data",
-        "Queer",
-        "Feminism",
-        "Race"
+        "Teaching",
+        "Management"
       ],
       "id": 74
     },
@@ -3006,11 +3097,12 @@
       "ap": 87,
       "location": "UTS Building 10 · Level 07 · Room 104",
       "tags": [
-        "Feminism",
-        "Climate",
-        "Labour",
-        "Affect",
-        "Activism"
+        "DigitalFeminism",
+        "China",
+        "Celebrity",
+        "Extremism",
+        "IntimateViolence",
+        "Media"
       ],
       "id": 75
     },
@@ -3053,11 +3145,12 @@
       "ap": 88,
       "location": "UTS Building 10 · Level 07 · Room 105",
       "tags": [
-        "AI",
-        "Data",
-        "Feminism",
-        "Race",
-        "Labour"
+        "Platformisation",
+        "Television",
+        "Japan",
+        "Ageing",
+        "Wikipedia",
+        "Bourdieu"
       ],
       "id": 76
     },
@@ -3101,10 +3194,11 @@
       "location": "UTS Building 10 · Level 02 · Room 330",
       "tags": [
         "AI",
-        "Data",
-        "Climate",
-        "Labour",
-        "CreativePractice"
+        "Fashion",
+        "Advertising",
+        "Algorithms",
+        "Museums",
+        "CreativeWork"
       ],
       "id": 77
     },
@@ -3147,11 +3241,11 @@
       "ap": 92,
       "location": "UTS Building 10 · Level 02 · Room 450",
       "tags": [
-        "Feminism",
-        "Race",
-        "Labour",
-        "CreativePractice",
-        "Crisis"
+        "Screen",
+        "Singapore",
+        "Censorship",
+        "USCinema",
+        "Theatre"
       ],
       "id": 78
     },
@@ -3194,11 +3288,11 @@
       "ap": 93,
       "location": "UTS Building 11 · Level 00 · Room 405",
       "tags": [
-        "AI",
-        "Data",
-        "Labour",
-        "University",
-        "CreativePractice"
+        "CulturalStudies",
+        "History",
+        "GenerativeAI",
+        "DigitalLiteracy",
+        "Design"
       ],
       "id": 79
     },
@@ -3241,11 +3335,11 @@
       "ap": 95,
       "location": "UTS Building 10 · Level 07 · Room 101",
       "tags": [
-        "AI",
-        "University",
-        "CreativePractice",
-        "Activism",
-        "Methods"
+        "CriticalMethods",
+        "Crisis",
+        "Frankenstein",
+        "Somatechnics",
+        "Theory"
       ],
       "id": 80
     },
@@ -3294,11 +3388,12 @@
       "ap": 96,
       "location": "UTS Building 10 · Level 07 · Room 102",
       "tags": [
-        "Feminism",
-        "Labour",
-        "Affect",
-        "Activism",
-        "PopularCulture"
+        "TransnationalFeminism",
+        "EastAsia",
+        "Korea",
+        "China",
+        "Japan",
+        "Literature"
       ],
       "id": 81
     },
@@ -3347,11 +3442,12 @@
       "ap": 98,
       "location": "UTS Building 10 · Level 07 · Room 104",
       "tags": [
-        "AI",
-        "Labour",
-        "Affect",
-        "CreativePractice",
-        "PopularCulture"
+        "GenAI",
+        "FanFiction",
+        "FanArt",
+        "Authenticity",
+        "Guofeng",
+        "China"
       ],
       "id": 82
     },
@@ -3400,11 +3496,12 @@
       "ap": 100,
       "location": "UTS Building 10 · Level 07 · Room 105",
       "tags": [
-        "Data",
-        "Feminism",
-        "Race",
-        "Labour",
-        "Affect"
+        "Migration",
+        "MigrantWomen",
+        "Precarity",
+        "Vietnamese",
+        "India",
+        "Labour"
       ],
       "id": 83
     },
@@ -3453,11 +3550,12 @@
       "ap": 102,
       "location": "UTS Building 10 · Level 02 · Room 320",
       "tags": [
-        "Data",
-        "Queer",
-        "Feminism",
-        "Labour",
-        "Affect"
+        "Desire",
+        "Crushes",
+        "QueerWomen",
+        "Girlhood",
+        "Instagram",
+        "Bridgerton"
       ],
       "id": 84
     },
@@ -3500,11 +3598,12 @@
       "ap": 103,
       "location": "UTS Building 10 · Level 02 · Room 330",
       "tags": [
-        "Feminism",
-        "Race",
-        "Labour",
-        "Affect",
-        "University"
+        "PopularCulture",
+        "Museums",
+        "Facebook",
+        "WomenWriters",
+        "Bluey",
+        "Australia"
       ],
       "id": 85
     },
@@ -3547,11 +3646,12 @@
       "ap": 105,
       "location": "UTS Building 10 · Level 02 · Room 450",
       "tags": [
-        "AI",
-        "Data",
-        "Queer",
-        "Feminism",
-        "Race"
+        "Tracking",
+        "WorkingBodies",
+        "SexTech",
+        "AIPersonas",
+        "Illich",
+        "Technology"
       ],
       "id": 86
     },
@@ -3575,11 +3675,11 @@
       "day": 10,
       "start": "16:10",
       "end": "17:25",
-      "title": "Keynote JORDANA SILVERSTEIN",
+      "title": "Keynote: Jordana Silverstein",
       "room": "CB11.00.405",
       "kind": "Keynote",
       "page": 10,
-      "details": "Cultural Studies Association of Australasia Conference\n\n\n keynotes\n Dr Jordana Silverstein\n Chaired by Associate Professor Timothy Laurie\n\n ‘The state needs to go’: Reflecting on what we can learn from family                     16:10-17:25 | THU DEC 10\n histories of statelessness                                                                             CB11.00.405\n We write, research and teach in this long moment of proliferating genocide and\n state violence, obliteration and devastation. It is also an ongoing moment of growing\n dissent and resistance, of cultures being formed to speak truth and to work to open\n up space for new critical formations. What can feel like the end of days can also,\n we must recognise, be the start of days. But in this we are already too late: there is\n much that can’t be undone, unlost, or repaired.\n\n In this keynote, I want to sit with some interviews I have conducted with people\n living on Aboriginal land, in the Australian settler-colony, who are descendants of\n people who were stateless and migrated to Australia, becoming citizens here. In\n these interviews people have reflected upon the role that statelessness plays in the\n lives and connections they stitch together, crossing borders and communities. As\n one Palestinian interviewee in Naarm said to me, “I think the collective is far more\n important than the individual. I don’t really care to live in the world on my own.”\n These poignant reflections, gathered in this moment, will be examined for how they\n open up space for reconceptualising what the collective can be and, importantly,\n how we can (re)make it.\n\n Dr Jordana Silverstein is a historian and writer based at the University of\n Melbourne in Naarm. She is the author of Cruel Care: A History of Children At Our\n Borders (Monash Uni Publishing, 2023), which was shortlisted in the Non-Fiction\n category in the Victorian Premiers Literary Awards, and of Anxious Histories:\n Narrating the Holocaust in Jewish Communities at the Beginning of the Twenty-First\n Century (Berghahn, 2015). And she is the co-editor of In the Shadows of Memory:\n The Holocaust and the Third Generation (Vallentine Mitchell, 2016) and Refugee\n Journeys: Histories of Resettlement, Representation and Resistance (ANU Press,\n 2021). Jordana was awarded the 2021 Marian Quartly Prize for best article\n published in History Australia in 2020 and has been a Visiting Fellow at the\n Humanities Research Centre at ANU. Her writing spans academic and general\n audience outlets, including Overland, The Conversation and Crikey.",
+      "details": "",
       "id": 88,
       "location": "UTS Building 11 · Level 00 · Room 405",
       "people": [
@@ -3596,6 +3696,14 @@
         "Statelessness",
         "FamilyHistory",
         "StateViolence"
+      ],
+      "talk": "‘The state needs to go’: Reflecting on what we can learn from family histories of statelessness",
+      "about": [
+        "We write, research and teach in this long moment of proliferating genocide and state violence, obliteration and devastation. It is also an ongoing moment of growing dissent and resistance, of cultures being formed to speak truth and to work to open up space for new critical formations. What can feel like the end of days can also, we must recognise, be the start of days. But in this we are already too late: there is much that can’t be undone, unlost, or repaired.",
+        "In this keynote, I want to sit with some interviews I have conducted with people living on Aboriginal land, in the Australian settler-colony, who are descendants of people who were stateless and migrated to Australia, becoming citizens here. In these interviews people have reflected upon the role that statelessness plays in the lives and connections they stitch together, crossing borders and communities. As one Palestinian interviewee in Naarm said to me, “I think the collective is far more important than the individual. I don’t really care to live in the world on my own.” These poignant reflections, gathered in this moment, will be examined for how they open up space for reconceptualising what the collective can be and, importantly, how we can (re)make it."
+      ],
+      "bio": [
+        "Dr Jordana Silverstein is a historian and writer based at the University of Melbourne in Naarm. She is the author of Cruel Care: A History of Children At Our Borders (Monash Uni Publishing, 2023), which was shortlisted in the Non-Fiction category in the Victorian Premiers Literary Awards, and of Anxious Histories: Narrating the Holocaust in Jewish Communities at the Beginning of the Twenty-First Century (Berghahn, 2015)."
       ]
     },
     {

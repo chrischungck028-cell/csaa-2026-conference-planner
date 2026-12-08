@@ -3,134 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Compare CSAA 2026 panels, read paper abstracts, and build a personal conference schedule for Sydney, 8–10 December 2026.">
+  <meta name="description" content="Pick your CSAA 2026 panels: short panel cards with hashtags, full abstracts, and a shareable My Picks list. UTS Sydney, 8–10 December 2026.">
   <meta name="theme-color" content="#94afc2">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="CSAA Planner">
   <meta property="og:title" content="CSAA 2026 · What the * is Going On">
-  <meta property="og:description" content="Compare 60 panel slots, read 189 paper listings, and build your conference schedule.">
+  <meta property="og:description" content="Pick your panels, read the abstracts, share your plan.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chrischungck028-cell.github.io/csaa-2026-conference-planner/">
   <title>CSAA 2026 · What the * is Going On</title>
-  <link rel="stylesheet" href="styles.css?v=20261208-mini">
-  <script src="data.js" defer></script>
-  <script src="app.js?v=20261208-mini" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261208-simple">
+  <script src="data.js?v=20261208-simple" defer></script>
+  <script src="app.js?v=20261208-simple" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#planner">Skip to conference planner</a>
-  <header class="hero">
-    <div class="shell hero-inner">
-      <div class="hero-topline">
-        <span>Cultural Studies Association of Australasia</span>
-        <button class="share-button" id="share" type="button">Share planner</button>
-      </div>
-      <p class="eyebrow">8–10 December 2026 · University of Technology Sydney</p>
-      <h1>What the <span>*</span> is Going On</h1>
-      <p class="subtitle">Rethinking Cultural Studies in Times of Crisis</p>
-      <div class="hero-bottom">
-        <p class="hero-intro">A practical guide to choosing your conference: compare the panels in each timeslot, read the paper abstracts, and save the sessions you want to attend.</p>
-        <div class="hero-stats" aria-label="Conference contents">
-          <span><strong>60</strong> panel slots</span>
-          <span><strong>189</strong> papers</span>
-          <span><strong>3</strong> days</span>
-        </div>
-      </div>
-      <nav class="source-links" aria-label="Conference resources">
-        <a href="program.pdf" target="_blank" rel="noopener">Conference program <span aria-hidden="true">↗</span></a>
-        <a href="abstracts.pdf" target="_blank" rel="noopener">Abstract booklet <span aria-hidden="true">↗</span></a>
-        <a href="program.pdf#page=3" target="_blank" rel="noopener">UTS campus map <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
+  <header class="hero shell">
+    <p class="eyebrow">CSAA 2026 · 8–10 December · UTS Sydney</p>
+    <h1>What the <span>*</span> is Going On</h1>
+    <p class="subtitle">Rethinking Cultural Studies in Times of Crisis</p>
+    <nav class="links">
+      <a href="program.pdf" target="_blank" rel="noopener">Program PDF ↗</a>
+      <a href="abstracts.pdf" target="_blank" rel="noopener">Abstracts PDF ↗</a>
+      <a href="program.pdf#page=3" target="_blank" rel="noopener">Campus map ↗</a>
+      <a href="#essentials">Wi-Fi &amp; info ↓</a>
+    </nav>
   </header>
 
-  <main id="planner" class="shell">
-    <section class="guide" aria-labelledby="guide-title">
-      <div>
-        <p class="section-kicker">Your conference, your route</p>
-        <h2 id="guide-title">How to choose a panel</h2>
+  <main class="shell">
+    <section id="picks" class="picks" aria-labelledby="picks-title">
+      <div id="shared" class="shared" hidden></div>
+      <div class="picks-head">
+        <h2 id="picks-title">My picks <span id="pick-count">0</span></h2>
+        <div class="picks-actions">
+          <button class="btn" id="share-picks" type="button">Share my picks</button>
+          <button class="btn ghost" id="download-ics" type="button">Add to calendar</button>
+          <button class="btn ghost" id="clear-picks" type="button">Clear</button>
+        </div>
       </div>
-      <ol>
-        <li><span>1</span><p><strong>Compare a timeslot.</strong> Panels in the same row run at the same time.</p></li>
-        <li><span>2</span><p><strong>Open the details.</strong> Read the panel overview, paper titles, presenters and full abstracts.</p></li>
-        <li><span>3</span><p><strong>Save your picks.</strong> Build a personal schedule, check clashes, then export it to your calendar.</p></li>
-      </ol>
+      <div id="pick-list"></div>
     </section>
 
     <section class="controls" aria-label="Find sessions">
-      <div class="day-tabs" id="days" role="group" aria-label="Conference day"></div>
-      <div class="search-row">
-        <label class="search-field">
-          <span>Search the whole conference</span>
-          <input id="search" type="search" placeholder="Try a paper, presenter, topic, room or idea…" autocomplete="off">
-        </label>
-        <label class="topic-field">
-          <span>Research interest</span>
-          <select id="topic">
-            <option value="">All interests</option>
-          </select>
-        </label>
-      </div>
-      <div class="control-footer">
-        <label class="check-label"><input id="show-breaks" type="checkbox"> Show tea, lunch and registration</label>
-        <button class="text-button" id="reset" type="button">Reset filters</button>
-      </div>
-    </section>
-
-    <div class="results-bar">
-      <p id="status" role="status" aria-live="polite"></p>
-      <button class="saved-jump" id="saved-jump" type="button">My picks <span id="saved-count">0</span></button>
-    </div>
-
-    <section id="saved-tools" class="saved-tools" hidden aria-label="Saved schedule actions">
-      <div>
-        <p class="section-kicker">Your personal schedule</p>
-        <h2>My picks</h2>
-        <p id="saved-summary"></p>
-      </div>
-      <div class="saved-actions">
-        <button class="button button-primary" id="download-ics" type="button">Add to calendar (.ics)</button>
-        <button class="button" id="print-schedule" type="button">Print / save PDF</button>
-        <button class="button button-quiet" id="clear-saved" type="button">Clear picks</button>
-      </div>
+      <div class="days" id="days" role="group" aria-label="Conference day"></div>
+      <input id="search" type="search" placeholder="Search a topic, paper, person or room…" autocomplete="off" aria-label="Search the conference">
+      <div class="chips" id="chips" aria-label="Popular hashtags"></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
 
     <div id="schedule"></div>
 
-    <noscript><p class="noscript">This planner needs JavaScript to filter sessions and save your picks. You can still read the <a href="program.pdf">conference program</a> and <a href="abstracts.pdf">abstract booklet</a>.</p></noscript>
+    <noscript><p>This planner needs JavaScript. You can still read the <a href="program.pdf">program</a> and <a href="abstracts.pdf">abstract booklet</a>.</p></noscript>
 
-    <section class="essentials" aria-labelledby="essentials-title">
-      <div>
-        <p class="section-kicker">Before you go</p>
-        <h2 id="essentials-title">Conference essentials</h2>
-      </div>
+    <section id="essentials" class="essentials" aria-labelledby="essentials-title">
+      <h2 id="essentials-title">Good to know</h2>
       <dl>
-        <div><dt>Wi-Fi</dt><dd><strong>UTS-Guest</strong><br>Access code: FH+Dec26</dd></div>
-        <div><dt>Main venue</dt><dd>Keynotes, plenaries, food and registration are in Building 11, Level 00.</dd></div>
-        <div><dt>Parallel sessions</dt><dd>Buildings 10 and 11. Check the room on each saved session and allow time to move.</dd></div>
-        <div><dt>Getting there</dt><dd>Nearest train station: Central. Buses also run along Broadway past the UTS main entrance.</dd></div>
-        <div><dt>Need help?</dt><dd>UTS Security: 1800 249 559<br>IT and AV: 9514 2222 · Emergency: 000</dd></div>
-        <div><dt>Welcome drinks</dt><dd>Tuesday 8 December, 5:50–9:00pm<br>Abercrombie Hotel rooftop</dd></div>
+        <div><dt>Wi-Fi</dt><dd>UTS-Guest · code FH+Dec26</dd></div>
+        <div><dt>Main venue</dt><dd>Keynotes, plenaries, food &amp; registration: Building 11, Level 00</dd></div>
+        <div><dt>Panels</dt><dd>Buildings 10 &amp; 11 — allow time to move between rooms</dd></div>
+        <div><dt>Getting there</dt><dd>Central Station; buses along Broadway</dd></div>
+        <div><dt>Help</dt><dd>Security 1800 249 559 · IT/AV 9514 2222 · Emergency 000</dd></div>
       </dl>
-      <p class="source-note">Session information was extracted from the supplied conference program and abstract booklet on 8 December 2026. Three papers are listed in the program but are not printed in the supplied abstract booklet; these are marked clearly in their panel details. Check the official documents for any late changes.</p>
+      <p class="note">Built from the conference program and abstract booklet (3 Dec 2026). Three papers have no abstract in the booklet and are marked. Times are Sydney (AEDT). Check the official documents for late changes.</p>
     </section>
   </main>
 
-  <footer>
-    <div class="shell footer-inner">
-      <p>CSAA 2026 · <em>What the * is Going On</em></p>
-      <p>All session times are Sydney local time (AEDT). Your saved picks stay in this browser only.</p>
-    </div>
-  </footer>
+  <footer class="shell foot">W H A T &nbsp;T H E &nbsp;* &nbsp;I S &nbsp;G O I N G &nbsp;O N</footer>
 
-  <dialog id="session-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-bar">
-      <span>Session details</span>
-      <form method="dialog"><button class="dialog-close" aria-label="Close session details">Close ×</button></form>
-    </div>
-    <div id="dialog-content" class="dialog-content"></div>
+  <dialog id="dialog" aria-labelledby="d-title">
+    <form method="dialog" class="d-close"><button aria-label="Close">Close ×</button></form>
+    <div id="d-body"></div>
   </dialog>
-
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
