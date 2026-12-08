@@ -38,3 +38,5 @@ Session times are Sydney local time (AEDT). Check the official documents for lat
 - `abstracts.pdf` — abstract booklet
 
 No build step, package install, tracking or server is required. Saved picks use `localStorage` and stay in the current browser.
+
+The iPhone layout keeps the program-inspired colours and typography while using larger body text, 44–48 px touch targets, safe-area spacing and a bottom-sheet detail view. Desktop styling is unchanged.

@@ -102,7 +102,9 @@
 
   function saveButton(session, extraClass = '') {
     const saved = state.saved.has(session.id);
-    return `<button type="button" class="button save-button ${extraClass}" data-save="${session.id}" aria-pressed="${saved}">${saved ? 'Saved ✓' : 'Save to my picks'}</button>`;
+    const action = saved ? 'Remove' : 'Save';
+    const preposition = saved ? 'from' : 'to';
+    return `<button type="button" class="button save-button ${extraClass}" data-save="${session.id}" aria-pressed="${saved}" aria-label="${action} ${escapeHTML(session.title)} ${preposition} my picks">${saved ? 'Saved ✓' : 'Save to my picks'}</button>`;
   }
 
   function paperPreview(session) {
@@ -117,7 +119,7 @@
   }
 
   function detailsButton(session) {
-    return `<button type="button" class="button details-button" data-detail="${session.id}">Read details</button>`;
+    return `<button type="button" class="button details-button" data-detail="${session.id}" aria-label="Read details for ${escapeHTML(session.title)}">Read details</button>`;
   }
 
   function card(session) {
@@ -133,7 +135,7 @@
       ? `<p><strong>Chair:</strong> ${escapeHTML(session.chair || 'See program')}</p><p>${session.papers.length} paper${session.papers.length === 1 ? '' : 's'}</p>`
       : '';
     const tagButtons = (session.tags || []).slice(0, 4).map(tag =>
-      `<button type="button" class="tag" data-tag="${escapeHTML(tag)}" title="Show all ${escapeHTML(tag)} sessions">${escapeHTML(tag)}</button>`
+      `<button type="button" class="tag" data-tag="${escapeHTML(tag)}" aria-label="Show sessions about ${escapeHTML(tag)}" title="Show all ${escapeHTML(tag)} sessions">${escapeHTML(tag)}</button>`
     ).join('');
     return `<article class="card ${panel ? '' : 'other-session'}" data-saved="${saved}" data-session="${session.id}">
       <div class="card-top">
@@ -254,7 +256,7 @@
         <p><strong>Time:</strong> ${escapeHTML(sessionRange(session))} · Sydney (AEDT)</p>
         ${panel ? `<p><strong>Chair:</strong> ${escapeHTML(session.chair || 'See program')}</p><p><strong>Papers:</strong> ${session.papers.length}</p>` : people}
       </div>
-      <div class="dialog-actions">${saveButton(session)}<button type="button" class="button" data-share-session="${session.id}">Share this session</button></div>
+      <div class="dialog-actions">${saveButton(session)}<button type="button" class="button" data-share-session="${session.id}" aria-label="Share ${escapeHTML(session.title)}">Share this session</button></div>
       ${conflicts.length ? `<p class="conflict">Clashes with saved session${conflicts.length === 1 ? '' : 's'}: ${escapeHTML(conflicts.map(s => s.title).join('; '))}</p>` : ''}
       <p class="source-line"><a href="${sourceLink(session)}" target="_blank" rel="noopener">Conference program p. ${session.page} ↗</a>${session.ap ? ` <a href="${abstractLink(session)}" target="_blank" rel="noopener">Abstract booklet p. ${session.ap} ↗</a>` : ''}</p>
       ${overviews}
