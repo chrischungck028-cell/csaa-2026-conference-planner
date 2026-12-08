@@ -3,49 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Pick your CSAA 2026 panels: short panel cards with hashtags, full abstracts, and a shareable My Picks list. UTS Sydney, 8–10 December 2026.">
+  <meta name="description" content="Pick your CSAA 2026 panels: your day as a simple timeline, short hashtag panel cards, full abstracts. UTS Sydney, 8–10 December 2026.">
   <meta name="theme-color" content="#94afc2">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="CSAA Planner">
   <meta property="og:title" content="CSAA 2026 · What the * is Going On">
-  <meta property="og:description" content="Pick your panels, read the abstracts, share your plan.">
+  <meta property="og:description" content="Your conference day at a glance. Pick panels, read abstracts, share your plan.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chrischungck028-cell.github.io/csaa-2026-conference-planner/">
   <title>CSAA 2026 · What the * is Going On</title>
-  <link rel="stylesheet" href="styles.css?v=20261208-simple">
-  <script src="data.js?v=20261208-simple" defer></script>
-  <script src="app.js?v=20261208-simple" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261208-day">
+  <script src="data.js?v=20261208-day" defer></script>
+  <script src="app.js?v=20261208-day" defer></script>
 </head>
 <body>
   <header class="hero shell">
     <p class="eyebrow">CSAA 2026 · 8–10 December · UTS Sydney</p>
     <h1>What the <span>*</span> is Going On</h1>
     <p class="subtitle">Rethinking Cultural Studies in Times of Crisis</p>
-    <nav class="links">
-      <a href="program.pdf" target="_blank" rel="noopener">Program PDF ↗</a>
-      <a href="abstracts.pdf" target="_blank" rel="noopener">Abstracts PDF ↗</a>
-      <a href="program.pdf#page=3" target="_blank" rel="noopener">Campus map ↗</a>
-      <a href="#essentials">Wi-Fi &amp; info ↓</a>
-    </nav>
   </header>
+
+  <nav class="daybar" aria-label="Conference day">
+    <div class="shell"><div class="seg" id="days" role="group"></div></div>
+  </nav>
 
   <main class="shell">
     <section id="picks" class="picks" aria-labelledby="picks-title">
       <div id="shared" class="shared" hidden></div>
       <div class="picks-head">
-        <h2 id="picks-title">My picks <span id="pick-count">0</span></h2>
-        <div class="picks-actions">
-          <button class="btn" id="share-picks" type="button">Share my picks</button>
-          <button class="btn ghost" id="download-ics" type="button">Add to calendar</button>
-          <button class="btn ghost" id="clear-picks" type="button">Clear</button>
+        <h2 id="picks-title">My day</h2>
+        <div class="picks-actions" id="pick-actions">
+          <button class="btn small" id="share-picks" type="button">Share</button>
+          <button class="btn small ghost" id="download-ics" type="button">Calendar</button>
+          <button class="btn small ghost" id="clear-picks" type="button">Clear</button>
         </div>
       </div>
-      <div id="pick-list"></div>
+      <table class="timeline" aria-describedby="picks-title">
+        <tbody id="timeline"></tbody>
+      </table>
+      <p class="hint" id="pick-hint"></p>
     </section>
 
-    <section class="controls" aria-label="Find sessions">
-      <div class="days" id="days" role="group" aria-label="Conference day"></div>
-      <input id="search" type="search" placeholder="Search a topic, paper, person or room…" autocomplete="off" aria-label="Search the conference">
+    <section class="find" aria-labelledby="find-title">
+      <h2 id="find-title" class="section-title">All sessions</h2>
+      <input id="search" type="search" placeholder="Search a topic, paper, person or room" autocomplete="off" aria-label="Search the conference">
       <div class="chips" id="chips" aria-label="Popular hashtags"></div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
@@ -55,7 +56,7 @@
     <noscript><p>This planner needs JavaScript. You can still read the <a href="program.pdf">program</a> and <a href="abstracts.pdf">abstract booklet</a>.</p></noscript>
 
     <section id="essentials" class="essentials" aria-labelledby="essentials-title">
-      <h2 id="essentials-title">Good to know</h2>
+      <h2 id="essentials-title" class="section-title">Good to know</h2>
       <dl>
         <div><dt>Wi-Fi</dt><dd>UTS-Guest · code FH+Dec26</dd></div>
         <div><dt>Main venue</dt><dd>Keynotes, plenaries, food &amp; registration: Building 11, Level 00</dd></div>
@@ -63,6 +64,13 @@
         <div><dt>Getting there</dt><dd>Central Station; buses along Broadway</dd></div>
         <div><dt>Help</dt><dd>Security 1800 249 559 · IT/AV 9514 2222 · Emergency 000</dd></div>
       </dl>
+      <h3 class="map-title" id="map">Campus map</h3>
+      <p class="rooms"><b>CB10.07.xxx</b> Building 10, Level 7 · <b>CB10.02.xxx</b> Building 10, Level 2 · <b>CB11.00.405</b> Building 11, Level 00</p>
+      <a class="map" href="assets/map.jpg" target="_blank" rel="noopener"><img src="assets/map.jpg" width="1400" height="990" loading="lazy" alt="UTS campus map showing Buildings 10 and 11 and preferred walking paths"></a>
+      <p class="links">
+        <a href="program.pdf" target="_blank" rel="noopener">Conference program (PDF)</a>
+        <a href="abstracts.pdf" target="_blank" rel="noopener">Abstract booklet (PDF)</a>
+      </p>
       <p class="note">Built from the conference program and abstract booklet (3 Dec 2026). Three papers have no abstract in the booklet and are marked. Times are Sydney (AEDT). Check the official documents for late changes.</p>
     </section>
   </main>
@@ -70,7 +78,7 @@
   <footer class="shell foot">W H A T &nbsp;T H E &nbsp;* &nbsp;I S &nbsp;G O I N G &nbsp;O N</footer>
 
   <dialog id="dialog" aria-labelledby="d-title">
-    <form method="dialog" class="d-close"><button aria-label="Close">Close ×</button></form>
+    <form method="dialog" class="d-close"><button aria-label="Close">Done</button></form>
     <div id="d-body"></div>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

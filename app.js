@@ -59,29 +59,49 @@
   }
 
   // ---------- render: My picks ----------
-  function pickRows(list, removable) {
-    let html = '', lastDay = null;
-    list.forEach(s => {
-      if (s.day !== lastDay) { html += '<p class="pick-day">' + DAY_LABEL[s.day] + '</p>'; lastDay = s.day; }
-      html += '<div class="pick-row"><span class="t">' + range(s) + '</span><div><button class="link" data-detail="' + s.id + '">' + esc(s.title) + '</button>' +
-        '<small>' + (s.number ? 'Room ' + s.number + ' · ' : '') + esc(s.room) + '</small></div>' +
-        (removable ? '<button class="x" data-pick="' + s.id + '" aria-label="Remove ' + esc(s.title) + '">×</button>' : '<span></span>') + '</div>';
-    });
-    return html;
-  }
+  const isLive = s => s.day === today && s.end && nowMin >= toMin(s.start) && nowMin < toMin(s.end);
+  const groupsOf = d => {
+    const g = new Map();
+    sessions.filter(s => s.day === d).forEach(s => { const k = slotKey(s); if (!g.has(k)) g.set(k, []); g.get(k).push(s); });
+    return [...g.values()];
+  };
+  const shortList = list => '<ul>' + list.map(s => '<li>' + DAY_LABEL[s.day] + ' ' + range(s) + ' · ' + esc(s.title) + '</li>').join('') + '</ul>';
+
+  // My day: one row per time, only what *you* are doing
   function renderPicks() {
-    const list = pickList(picks);
-    byId('pick-count').textContent = list.length;
-    byId('pick-list').innerHTML = list.length ? pickRows(list, true)
-      : '<p class="pick-empty">Nothing yet — tap <b>☆ Pick</b> on any panel below. One pick per timeslot; your list stays in this browser.</p>';
-    document.querySelector('.picks-head .picks-actions').dataset.empty = !list.length;
+    const rows = groupsOf(day).map(g => {
+      const f = g[0], live = g.some(isLive) ? ' now' : '';
+      const real = g.filter(x => !isBreak(x));
+      const t = '<td class="t">' + range(f) + '</td>';
+      if (!real.length) return '<tr class="break' + live + '">' + t + '<td class="what">' + g.map(x => esc(x.title)).join(' · ') + '</td></tr>';
+      if (real.filter(isPanel).length > 1) {
+        const pid = picks[slotKey(f)], ps = pid !== undefined ? sessions[pid] : null;
+        if (ps) return '<tr class="' + live + '">' + t + '<td class="what"><button class="row-btn" data-detail="' + ps.id + '"><span class="badge picked">✓ Picked</span><b>' + esc(ps.title) + '</b>' +
+          '<small>Room ' + ps.number + ' · ' + esc(ps.room) + '</small></button></td></tr>';
+        return '<tr class="' + live + '">' + t + '<td class="what open-slot"><button class="row-btn" data-goto="' + slotKey(f) + '"><b>Parallel sessions</b>' +
+          '<small>Not picked yet · ' + real.length + ' panels · <span class="choose">Choose ›</span></small></button></td></tr>';
+      }
+      return real.map(x => '<tr class="' + (isLive(x) ? 'now' : '') + '">' + t + '<td class="what"><button class="row-btn" data-detail="' + x.id + '">' +
+        (picked(x) ? '<span class="badge picked">✓ Picked</span>' : '<span class="badge kind">' + esc(['Keynote', 'Plenary', 'Film'].includes(x.kind) ? x.kind : 'Event') + '</span>') + '<b>' + esc(x.title) + '</b>' +
+        '<small>' + esc(x.room) + '</small></button></td></tr>').join('');
+    }).join('');
+    byId('timeline').innerHTML = rows;
+    const all = pickList(picks);
+    byId('picks-title').innerHTML = 'My day <small>' + DAY_LABEL[day] + '</small>';
+    const parallel = groupsOf(day).filter(g => g.filter(isPanel).length > 1);
+    const open = parallel.filter(g => picks[slotKey(g[0])] === undefined).length;
+    byId('pick-hint').textContent = parallel.length
+      ? (open ? open + ' of ' + parallel.length + ' parallel slots still open — tap ☆ Pick on a panel below.' : 'All parallel slots picked for this day.') + ' Saved in this browser.'
+      : 'No parallel sessions on this day.';
+    byId('download-ics').hidden = byId('clear-picks').hidden = !all.length;
+    renderDays();
   }
 
   // ---------- render: days, chips, schedule ----------
   function renderDays() {
-    const q = search.value.trim();
-    byId('days').innerHTML = DAYS.map(([d, a, b]) => '<button type="button" data-day="' + d + '" aria-pressed="' + (!q && d === day) + '">' + a + ' · ' + b +
-      (d === today ? '<span class="today">TODAY</span>' : '') + '</button>').join('');
+    const count = d => Object.values(picks).filter(id => sessions[id] && sessions[id].day === d).length;
+    byId('days').innerHTML = DAYS.map(([d, a, b]) => '<button type="button" data-day="' + d + '" aria-pressed="' + (d === day) + '">' + a +
+      (d === today ? '<span class="dot" aria-label="today"></span>' : '') + '<small>' + (count(d) ? count(d) + ' picked' : b) + '</small></button>').join('');
   }
   function renderChips() {
     const q = search.value.trim();
@@ -99,11 +119,11 @@
     const q = search.value.trim().toLowerCase();
     return '<article class="card' + (picked(s) ? ' picked' : '') + (isPanel(s) ? '' : ' special') + '">' +
       '<div class="where"><span>' + (s.number ? 'Room ' + s.number : esc(s.kind)) + '</span><span>' + esc(s.room) + '</span></div>' +
-      '<h3>' + esc(s.title) + '</h3>' +
+      '<h4>' + esc(s.title) + '</h4>' +
       '<div class="tags">' + (s.tags || []).filter(t => !NOISE.has(t)).map(t => '<button type="button" class="tag' + (q === '#' + t.toLowerCase() ? ' hit' : '') + '" data-tag="' + esc(t) + '">#' + esc(t) + '</button>').join('') + '</div>' +
       (who ? '<p class="who">' + (isPanel(s) ? (s.papers || []).length + ' papers · ' : '') + esc(who) + '</p>' : '') +
       '<div class="acts"><button type="button" class="btn ghost" data-detail="' + s.id + '">Details</button>' +
-      '<button type="button" class="btn pick" data-pick="' + s.id + '" aria-pressed="' + picked(s) + '">' + (picked(s) ? '★ Picked' : '☆ Pick') + '</button></div></article>';
+      '<button type="button" class="btn pick" data-pick="' + s.id + '" aria-pressed="' + picked(s) + '">' + (picked(s) ? '✓ Picked' : '☆ Pick') + '</button></div></article>';
   }
   function renderSchedule() {
     const q = search.value.trim();
@@ -117,7 +137,7 @@
       const live = f.day === today && f.end && nowMin >= toMin(f.start) && nowMin < toMin(f.end);
       if (rows.every(isBreak)) { html += '<p class="break">' + label + ' · ' + rows.map(r => esc(r.title)).join(', ') + '</p>'; continue; }
       const panels = rows.filter(isPanel).length;
-      html += '<section class="slot"><div class="slot-head"><h2>' + label + '</h2><span>' + (live ? '<span class="now">● Now</span> ' : '') +
+      html += '<section class="slot" id="slot-' + slotKey(f) + '"><div class="slot-head"><h3>' + label + '</h3><span>' + (live ? '<span class="now">Now</span> ' : '') +
         (panels > 1 ? panels + ' parallel panels' : '') + '</span></div><div class="grid">' + rows.filter(r => !isBreak(r)).map(card).join('') + '</div></section>';
     }
     byId('schedule').innerHTML = html || '<p class="break">No matches — try another word or hashtag.</p>';
@@ -132,10 +152,10 @@
     const paras = arr => (arr || []).map(p => '<p>' + esc(p) + '</p>').join('');
     let body = '<p class="meta">' + DAY_LABEL[s.day] + ' · ' + range(s) + ' · ' + (s.number ? 'Parallel Room ' + s.number + ' · ' : '') + esc(s.location || s.room) + '</p>' +
       '<h2 id="d-title">' + esc(s.title) + '</h2>' +
-      (s.talk ? '<p><b>' + esc(s.talk) + '</b></p>' : '') +
+      (s.talk ? '<p class="talk">' + esc(s.talk) + '</p>' : '') +
       '<p class="meta">' + [s.chair ? 'Chair: ' + esc(s.chair) : '', ...(s.people || []).filter(([r]) => r && !(r === 'Chair' && s.chair)).map(([r, n]) => esc(r) + ': ' + esc(n))].filter(Boolean).join(' · ') + '</p>' +
       '<div class="tags">' + (s.tags || []).filter(t => !NOISE.has(t)).map(t => '<button type="button" class="tag" data-tag="' + esc(t) + '">#' + esc(t) + '</button>').join('') + '</div>';
-    if (!isBreak(s)) body += '<div class="acts"><button type="button" class="btn pick" data-pick="' + s.id + '" aria-pressed="' + picked(s) + '">' + (picked(s) ? '★ Picked' : '☆ Pick this') + '</button><button type="button" class="btn ghost" data-share="' + s.id + '">Share this session</button></div>';
+    if (!isBreak(s)) body += '<div class="acts"><button type="button" class="btn pick" data-pick="' + s.id + '" aria-pressed="' + picked(s) + '">' + (picked(s) ? '✓ Picked' : '☆ Pick this') + '</button><button type="button" class="btn ghost" data-share="' + s.id + '">Share this session</button></div>';
     (s.panels || []).filter(p => p.description).forEach(p => { body += '<div class="overview"><b>Panel overview</b><p>' + esc(p.description) + '</p></div>'; });
     (s.papers || []).forEach((p, i) => {
       body += '<article><h3>' + (i + 1) + '. ' + esc(p.title) + '</h3><p class="pr">' + esc(p.presenters) + '</p>' +
@@ -198,12 +218,17 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const a = b.dataset;
-    if (a.day) { day = +a.day; search.value = ''; renderAll(); }
+    if (a.day) { day = +a.day; search.value = ''; renderPicks(); renderAll(); }
     else if (a.tag) {
       const v = '#' + a.tag;
       search.value = search.value.trim().toLowerCase() === v.toLowerCase() ? '' : v;
       if (dialog.open) dialog.close();
       renderAll(); byId('status').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    else if (a.goto) {
+      if (search.value) { search.value = ''; renderAll(); }
+      const el = document.getElementById('slot-' + a.goto);
+      if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     }
     else if (a.pick) togglePick(+a.pick);
     else if (a.detail) showDetails(+a.detail);
@@ -219,7 +244,7 @@
     if (list.length) {
       const box = byId('shared');
       box.hidden = false;
-      box.innerHTML = '<b>A friend shared ' + list.length + ' pick' + (list.length === 1 ? '' : 's') + ' with you</b>' + pickRows(list, false) +
+      box.innerHTML = '<b>A friend shared ' + list.length + ' pick' + (list.length === 1 ? '' : 's') + ' with you</b>' + shortList(list) +
         '<div class="picks-actions"><button type="button" class="btn" id="import">Add to my picks</button><button type="button" class="btn ghost" id="dismiss">Dismiss</button></div>';
       const done = () => { box.hidden = true; history.replaceState(null, '', location.pathname); };
       byId('import').addEventListener('click', () => { Object.assign(picks, map); store(); renderPicks(); renderSchedule(); done(); notify('Added to My picks'); });

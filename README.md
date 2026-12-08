@@ -6,9 +6,10 @@ A mobile-friendly planner for the Cultural Studies Association of Australasia Co
 
 ## What it does
 
-- **My picks at the top:** one pick per timeslot (picking another panel in the same slot swaps it). Share your picks as a link — friends can add them to their own list — or export them to your calendar (.ics).
+- **My day at the top:** a simple timeline of the selected day. Parallel slots show only the panel you picked (or “Parallel sessions · Not picked yet”); keynotes, plenaries and events are always listed and marked ✓ Picked when chosen. One pick per timeslot; share as a link or export to your calendar (.ics).
 - **Short panel cards:** room, title, 5–6 hashtags that say what the panel is about, and the presenters. Tap a hashtag to see every session with that tag across all days.
 - **Details:** panel overview, every paper with its full abstract (186 of 189), keynote and plenary abstracts and speakers, and links to the program and abstract booklet pages.
+- **Campus map** and essentials at the bottom.
 - **Search** across all days by topic, paper, person or room. The current Sydney day opens first and the running session is marked "Now".
 
 ## Source notes
@@ -30,6 +31,7 @@ Session times are Sydney local time (AEDT). Check the official documents for lat
 - `app.js` — schedule, hashtags, search, My picks, sharing and calendar export
 - `data.js` — browser-ready conference data
 - `data.json` — readable copy of the conference data
+- `assets/map.jpg` — UTS campus map from the program
 - `program.pdf` — conference program
 - `abstracts.pdf` — abstract booklet
 
